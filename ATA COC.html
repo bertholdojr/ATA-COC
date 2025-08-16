@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ata de Conselho de Classe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNa5BzQdwYDn82E0V8rXlVT/mK9tmZX9TkS3dTSUyENJqnU6f0IFyoP+5QXDlH1hDiqS7ZaH6kqTgPY8+KNKPw==" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-VF+68Wb+3Qgb7OQekpn2ifQCYCbzcItnfd2I4BMBC3ZJdFKkzEkUn96biV7nEkiqmM+YQhKeceFlHEJRP/c0UA==" crossorigin="anonymous"></script>
+  <style>
+    body { font-family:'Inter',sans-serif; background:#f0f2f5; padding:20px; }
+    .container{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:30px;}
+    h1{font-size:2.2em;font-weight:700;text-align:center;color:#1a202c;margin-bottom:20px;}
+    h2{font-size:1.5em;font-weight:600;color:#2d3748;margin:30px 0 15px;border-bottom:2px solid #edf2f7;padding-bottom:8px;}
+    .form-group{margin-bottom:20px;}
+    .form-group label{font-weight:500;color:#4a5568;margin-bottom:8px;display:block;}
+    .form-group input[type="text"],.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid #cbd5e0;border-radius:6px;background:#f7fafc;}
+    .form-group select[multiple]{height:150px;background:#fff;}
+    .btn-print,.btn-pdf,.btn-clear{background:#4299e1;color:#fff;padding:12px;border:none;border-radius:8px;font-size:1.1em;font-weight:600;cursor:pointer;width:100%;margin-top:20px;transition:background 0.3s;}
+    .btn-print:hover,.btn-pdf:hover,.btn-clear:hover{background:#3182ce;}
+    .print-only{display:none;}
+    @media print {
+      .btn-print,.btn-pdf,.btn-clear,.no-print{display:none;}
+      .print-only{display:block;}
+      body{background:#fff;}
+      .container{box-shadow:none;margin:0;padding:0;max-width:100%;}
+      h1,h2{color:#000;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <h1>Ata de Conselho de Classe</h1>
+
+    <!-- Dados gerais -->
+    <div class="form-group">
+      <label for="data">Data:</label>
+      <input type="text" id="data" placeholder="DD/MM/AAAA">
+    </div>
+    <div class="form-group">
+      <label for="trimestre">Trimestre:</label>
+      <select id="trimestre">
+        <option value="">Selecione o Trimestre</option>
+        <option>Primeiro</option><option>Segundo</option><option>Terceiro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="turma-select">Turma:</label>
+      <select id="turma-select">
+        <option value="">Selecione a Turma</option>
+        <option>1001</option><option>1002</option><option>1003</option><option>1004</option><option>1005</option>
+        <option>1006</option><option>1007</option><option>1008</option><option>1009</option>
+        <option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option>
+        <option>2006</option><option>2007</option><option>3001</option><option>3002</option><option>3003</option>
+        <option>3004</option><option>3005</option><option>3006</option><option>3007</option>
+      </select>
+    </div>
+
+    <!-- Formulário por turma -->
+    <div id="form-content">
+      <h2>II - Análise Qualitativa da Turma</h2>
+      <div class="form-group"><label for="desempenho-global">Desempenho Global:</label>
+        <select id="desempenho-global"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+      <div class="form-group"><label for="frequencia-global">Frequência Global:</label>
+        <select id="frequencia-global"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+
+      <h2>III - Aspectos Atitudinais</h2>
+      <div class="form-group"><label for="pontualidade">Pontualidade:</label>
+        <select id="pontualidade"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+      <div class="form-group"><label for="relacao-discentes">Relação entre Discentes:</label>
+        <select id="relacao-discentes"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+      <div class="form-group"><label for="relacao-docente-discente">Relação Docente-Discente:</label>
+        <select id="relacao-docente-discente"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+      <div class="form-group"><label for="participacao-atividades">Participação nas Atividades:</label>
+        <select id="participacao-atividades"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option></select>
+      </div>
+      <div class="form-group"><label for="responsabilidade">Responsabilidade:</label>
+        <select id="responsabilidade"><option></option><option>Ótimo</option><option>Bom</option><option>Regular</option></select>
+      </div>
+
+      <h2>IV - Metodologias Utilizadas</h2>
+      <div class="form-group"><label for="boas-praticas">Boas Práticas:</label><textarea id="boas-praticas" rows="2"></textarea></div>
+      <div class="form-group"><label for="instrumentos-avaliativos">Instrumentos Avaliativos:</label><textarea id="instrumentos-avaliativos" rows="2"></textarea></div>
+      <div class="form-group"><label for="estrategias-recomposicao">Estratégias de Recomposição:</label><textarea id="estrategias-recomposicao" rows="2"></textarea></div>
+      <div class="form-group"><label for="estrategias-progressao">Estratégias de Progressão:</label><textarea id="estrategias-progressao" rows="2"></textarea></div>
+
+      <h2>V - Ponderações dos Alunos Representantes</h2>
+      <div class="form-group"><label for="ponederacoes-alunos">Ponderações:</label><textarea id="ponederacoes-alunos" rows="4"></textarea></div>
+
+      <h2>VI - Discentes que Precisam de Encaminhamentos</h2>
+      <div class="form-group"><label for="alunos-dificuldade-aprendizagem">Dificuldade de Aprendizagem:</label>
+        <select id="alunos-dificuldade-aprendizagem" multiple class="no-print"></select>
+        <div class="print-only" id="alunos-dificuldade-aprendizagem-print"></div>
+      </div>
+      <div class="form-group"><label for="alunos-comportamento-atipico">Comportamento Atípico:</label>
+        <select id="alunos-comportamento-atipico" multiple class="no-print"></select>
+        <div class="print-only" id="alunos-comportamento-atipico-print"></div>
+      </div>
+      <div class="form-group"><label for="alunos-violencia-domestica">Sinais de Violência Doméstica:</label>
+        <select id="alunos-violencia-domestica" multiple class="no-print"></select>
+        <div class="print-only" id="alunos-violencia-domestica-print"></div>
+      </div>
+      <div class="form-group"><label for="alunos-frequencia-baixa">Frequência Muito Baixa:</label>
+        <select id="alunos-frequencia-baixa" multiple class="no-print"></select>
+        <div class="print-only" id="alunos-frequencia-baixa-print"></div>
+      </div>
+      <div class="form-group"><label for="alunos-aprovados-anterior">Aprovados Anteriormente:</label>
+        <select id="alunos-aprovados-anterior" multiple class="no-print"></select>
+        <div class="print-only" id="alunos-aprovados-anterior-print"></div>
+      </div>
+
+      <h2>VII - Observações e Sugestões</h2>
+      <div class="form-group"><label for="observacoes-adicionais">Observações:</label><textarea id="observacoes-adicionais" rows="4"></textarea></div>
+
+      <h2>VIII - Feedback dos Professores</h2>
+      <div class="form-group"><label for="feedback-professores">Feedback:</label><textarea id="feedback-professores" rows="4"></textarea></div>
+
+      <div class="mt-8 text-center print-only">
+        <p class="text-sm text-gray-500">Resolução SEEDUC n° 6303 de 08/11/2024.</p>
+      </div>
+    </div>
+
+    <button class="btn-print" onclick="prepareForPrint()">Imprimir Ata</button>
+    <button class="btn-pdf" onclick="exportPDF()">Exportar em PDF</button>
+    <button class="btn-clear" onclick="clearForm()">Limpar Formulário</button>
+  </div>
+
+  <script>
+    // Dados de alunos por turma (exemplo reduzido; preencha integralmente)
+    const allStudentsData = {
+      "1001": [
+                {"numero":"01","matricula":"202528550513159","nome":"ADRYAN PHELIPE SANTOS DE ANDRADE"},
+                {"numero":"02","matricula":"202428550504439","nome":"ANA BEATRIZ CONCEIÇÃO MOURA"},
+                {"numero":"03","matricula":"202528550513744","nome":"ANA BEATRIZ DOS SANTOS DE SOUZA"},
+                {"numero":"04","matricula":"202428550498791","nome":"ANA CLARA DA SILVA PESSOA"},
+                {"numero":"05","matricula":"202528550513663","nome":"ARTHUR WILLIAN FIDELIS CAMPOS"},
+                {"numero":"06","matricula":"202528550512934","nome":"BEATRIZ SILVA ALVES"},
+                {"numero":"07","matricula":"202528550513582","nome":"CAIO VITOR MORAES DE SANTANA"},
+                {"numero":"08","matricula":"202528550511962","nome":"EMILY NASCIMENTO SILVA"},
+                {"numero":"09","matricula":"202528550512691","nome":"ERICK ELIAS COSTA SANTOS"},
+                {"numero":"10","matricula":"202528550510801","nome":"FABIANO COUTO DA SILVA"},
+                {"numero":"11","matricula":"202528550510486","nome":"FERNANDA DE PAULA NASCIMENTO"},
+                {"numero":"12","matricula":"202528550512268","nome":"GABRIEL KAIQUE ALMEIDA DE CARVALHO"},
+                {"numero":"13","matricula":"202428550499095","nome":"GABRIEL PEREIRA DA SILVA"},
+                {"numero":"14","matricula":"202528550514041","nome":"GABRIEL SOARES DA SILVA"},
+                {"numero":"15","matricula":"202528550513906","nome":"JAYANE FERREIRA DOS SANTOS PEREIRA"},
+                {"numero":"16","matricula":"202528550511105","nome":"JOÃO VICTOR DA CUNHA LIDUINO"},
+                {"numero":"17","matricula":"202528711326932","nome":"JOÃO VICTOR MESQUITA ARAUJO"},
+                {"numero":"18","matricula":"202428550504196","nome":"JOSÉ GUILHERME FRAGA DE SOUZA"},
+                {"numero":"19","matricula":"202458192132518","nome":"JULIANA VITÓRIA CORREA DOS SANTOS"},
+                {"numero":"20","matricula":"202528550510310","nome":"KAIK LUCAS SOUZA AMARAL"},
+                {"numero":"21","matricula":"202428550506131","nome":"KAIO BRUNO DA PAIXÃO CASTELLANO"},
+                {"numero":"22","matricula":"202528550511611","nome":"KAUAN CUSTODIO DA SILVA"},
+                {"numero":"23","matricula":"202528550512349","nome":"KAYLLANE SILVA RUFINO BARBOSA"},
+                {"numero":"24","matricula":"202528550510729","nome":"LARISSA YASMIM NUNES PALLOT"},
+                {"numero":"25","matricula":"202528550512421","nome":"LARYSSA VITORIA SILVA DE SOUZA ADÃO"},
+                {"numero":"26","matricula":"202528550511024","nome":"LAYLA DA CUNHA OLIVEIRA"},
+                {"numero":"27","matricula":"202358192060618","nome":"LEANDRO GONÇALVES DOS SANTOS"},
+                {"numero":"28","matricula":"202428550501170","nome":"LORRANY LUIZA ALVES DE SOUZA"},
+                {"numero":"29","matricula":"202528550512010","nome":"MICAELLY DA CUNHA CANDEZ"},
+                {"numero":"30","matricula":"202528550511710","nome":"MIGUEL OLIVEIRA DA SILVA"},
+                {"numero":"31","matricula":"202528550513410","nome":"NAHUANA DE JESUS ELIAS"},
+                {"numero":"32","matricula":"202528550512772","nome":"PABLO MONTEIRO DOS SANTOS"},
+                {"numero":"33","matricula":"202528550513078","nome":"PIERRY ALVES DA SILVA"},
+                {"numero":"34","matricula":"202428550498285","nome":"RAISSA VITÓRIA TRAJANO DOS SANTOS"},
+                {"numero":"35","matricula":"202528550512187","nome":"RUANNY CRISTINY RAPHAEL DA SILVA"},
+                {"numero":"36","matricula":"202528550513825","nome":"TAYLA CAROLINE CONCEIÇÃO MOURA"},
+                {"numero":"37","matricula":"202428550497041","nome":"WALLACE DE SOUZA REIS"},
+                {"numero":"38","matricula":"202528550510990", "nome":"WESLEY DOS SANTOS SILVA"},
+                {"numero":"39","matricula":"202528550511881", "nome":"YAGO ALEXANDRE BOTELHO GRISOLIA"},
+                {"numero":"40","matricula":"202328550493082", "nome":"YURI SILVA DE BRITO"},
+                {"numero":"41","matricula":"202528550528010", "nome":"NICOLLY SANTANA DUARTE"},
+                {"numero":"42","matricula":"202558192209568", "nome":"KAYKY SILVA MIRANDA DA CONCEIÇÃO"},
+                {"numero":"43","matricula":"202528550527370", "nome":"LUIZA MELL OLIVEIRA DA SILVA CANDIDO"},
+                {"numero":"44","matricula":"202528771169833", "nome":"MIGUEL BREIXA LEANDRO"},
+                {"numero":"45","matricula":"202458192130061", "nome":"IZABELLA KAUANY VERÍSSIMO GOMES"},
+                {"numero":"46","matricula":"202528810906163", "nome":"GABRIEL AUGUSTO ROSA DOS SANTOS"}
+            ],
+            "1002": [
+                {"numero":"01", "matricula":"202528550517146", "nome":"ADRYELLE CRISTINY ALVES FRANCISCO"},
+                {"numero":"02", "matricula":"202528550514716", "nome":"ALISSON OLIVEIRA BARBOSA PAULA"},
+                {"numero":"03", "matricula":"202528550518460", "nome":"ANA BEATRIZ DE SOUZA RODRIGUES"},
+                {"numero":"04", "matricula":"202528550516417", "nome":"ANA CLARA DA SILVA"},
+                {"numero":"05", "matricula":"202528550516510", "nome":"ANA LIVYA DA SILVA"},
+                {"numero":"06", "matricula":"202528550516921", "nome":"ANA REBECA CARDOSO DA SILVA"},
+                {"numero":"07", "matricula":"202528550518975", "nome":"ARTUR OLIVEIRA BARBOSA PAULA"},
+                {"numero":"08", "matricula":"202528550520287", "nome":"BRYAM PEREIRA DE LIMA"},
+                {"numero":"09", "matricula":"202528550518118", "nome":"CARLOS HENRIQUE MIRANDA DE SOUZA"},
+                {"numero":"10", "matricula":"202528550515879", "nome":"CAUANY VICTÓRIA DA SILVA LIMA"},
+                {"numero":"11", "matricula":"202528550519432", "nome":"DANIEL FERREIRA DA SILVA BRITES"},
+                {"numero":"12", "matricula":"202528550514988", "nome":"DAVY LEONARDO TAVARES MARIANNO"},
+                {"numero":"13", "matricula":"202215800737392", "nome":"INGRID LIMA DE ASSIS CARVALHO"},
+                {"numero":"14", "matricula":"202528550514120", "nome":"JAMILY VITÓRIA ROSA DA SILVA"},
+                {"numero":"15", "matricula":"202528550518703", "nome":"KAUANYY RODRIGUES DE MIRANDA"},
+                {"numero":"16", "matricula":"202528550519009", "nome":"KAYO DOS ANJOS AMANCIO OLIVEIRA"},
+                {"numero":"17", "matricula":"202528550516761", "nome":"KAYQUE EDUARDO CAZÉ DA SILVA"},
+                {"numero":"18","matricula":"202528550514554","nome":"KETELE VITORIA CALAGO PAIXÃO"},
+                {"numero":"19","matricula":"202528550518381","nome":"KETHELEN DA SILVA SANTOS"},
+                {"numero":"20","matricula":"202528550514635","nome":"LÍVIA CARDOSO DE SOUZA OLIVEIRA"},
+                {"numero":"21","matricula":"202528550517065","nome":"LUCAS HENRIQUE ARAUJO DE OLIVEIRA"},
+                {"numero":"22","matricula":"202528550519191","nome":"LUCAS LOPES DA SILVA"},
+                {"numero":"23","matricula":"202528550517650","nome":"LUCAS RENAN ALVES FIDELIS SILVA"},
+                {"numero":"24","matricula":"202528550515526","nome":"LUIZ CLÁUDIO DE SOUZA SANTOS"},
+                {"numero":"25","matricula":"202528550515110","nome":"LUIZ FERNANDO JULIO DE SOUSA"},
+                {"numero":"26","matricula":"202528550516174","nome":"LUIZ FERNANDO SOUZA MACIEL"},
+                {"numero":"27","matricula":"202528550514392","nome":"LUIZ GABRIEL DA COSTA NASCIMENTO"},
+                {"numero":"28","matricula":"202528550518622","nome":"MARIA GABRIELLY MARTINS DE SOUZA"},
+                {"numero":"29","matricula":"202528550516093","nome":"MARIA JULIA RIBEIRO FERREIRA"},
+                {"numero":"30","matricula":"202528550515951","nome":"MIRELLA DE CARVALHO VIEIRA"},
+                {"numero":"31","matricula":"202528550519866","nome":"MIRIAM DOS SANTOS BARBOSA"},
+                {"numero":"32","matricula":"202528550518210","nome":"NICOLY SOARES DO NASCIMENTO"},
+                {"numero":"33","matricula":"202328550485578","nome":"PAULO RAFAEL SOARES LOPES"},
+                {"numero":"34","matricula":"202528550515445","nome":"PIETRO PINHEIRO RIBEIRO MORAES DE JESUS"},
+                {"numero":"35","matricula":"202528550515364","nome":"RAFAEL DE SOUZA FERREIRA JUNIOR"},
+                {"numero":"36","matricula":"202528550518894","nome":"RAFAEL PEREIRA MENDES"},
+                {"numero":"37","matricula":"202528550514201","nome":"RAFAELLE SANTOS DA COSTA"},
+                {"numero":"38","matricula":"202528550515798","nome":"RENNAN RODRIGUES BATISTA"},
+                {"numero":"39","matricula":"202528550514810","nome":"RODRIGO CESAR VIRTUOSO CIPRIANO"},
+                {"numero":"40","matricula":"202528550519513","nome":"SARAH RODRIGUES BARRETO DE LEMOS"},
+                {"numero":"41","matricula":"202528550517227","nome":"STEFANY LUCIANA SOARES CONSTANT"},
+                {"numero":"42","matricula":"202528550518541","nome":"STEFANY VICENTE DE OLIVEIRA"},
+                {"numero":"43","matricula":"202528550516336","nome":"THATIELLY SOARES MACHADO"},
+                {"numero":"44","matricula":"202528550519610","nome":"WELLERSON MOREIRA DE PAULA"},
+                {"numero":"45","matricula":"202518001323078","nome":"MAYCON PEREIRA DE SOUSA"},
+                {"numero":"46","matricula":"202528550526560","nome":"MURILO DUARTE PACHECO DA SILVA"},
+                {"numero":"47","matricula":"202558192191685","nome":"KAIO CESAR CAVALCANTI DO CARMO"}
+            ],
+            "1003": [
+                {"numero":"01", "matricula":"202528550526994", "nome":"ÁGATHA RODRIGUES DE SOUSA"},
+                {"numero":"02", "matricula":"202528550526056", "nome":"ANA BEATRIZ DE NOVAES MARTINS"},
+                {"numero":"03", "matricula":"202528550525084", "nome":"ANA BEATRIZ SANT'ANNA RODRIGUES"},
+                {"numero":"04", "matricula":"202528550522735", "nome":"ANA CLARA MOREIRA CABRAL"},
+                {"numero":"05", "matricula":"202528550522069", "nome":"ANA VITÓRIA DA COSTA PESSOA"},
+                {"numero":"06", "matricula":"202528550525327", "nome":"ARIANY GOMES COSTA"},
+                {"numero":"07", "matricula":"202528550525912", "nome":"BEATRIZ DE MELO SILVA NASCIMENTO"},
+                {"numero":"08", "matricula":"202528550523383", "nome":"DAYANE PROCOPIO DE OLIVEIRA TORRES"},
+                {"numero":"09", "matricula":"202528550523210", "nome":"DIEGO ALMEIDA DO VAL"},
+                {"numero":"10", "matricula":"202528550520368", "nome":"FERNANDA FEITOSA BARAÚNA GABRIEL"},
+                {"numero":"11", "matricula":"202528550521510", "nome":"FLAVIO HENRIQUE NASCIMENTO DE AGUIAR"},
+                {"numero":"12", "matricula":"202528550523898", "nome":"GABRIELLY VITÓRIA RODRIGUES TEIXEIRA"},
+                {"numero":"13", "matricula":"202528550521410", "nome":"ISABELLY CHRISTINA FERNANDES ARAÚJO"},
+                {"numero":"14", "matricula":"202528550521178", "nome":"JULIA BARBOZA DE OLIVEIRA"},
+                {"numero":"15", "matricula":"202528550523979", "nome":"KAIO VINICIUS RAMOS FONSECA"},
+                {"numero":"16", "matricula":"202528550523464", "nome":"KAIO VITOR MATTOS BARBOZA"},
+                {"numero":"17", "matricula":"202528550523626", "nome":"KAUAN FERREIRA MALAQUIAS"},
+                {"numero":"18", "matricula":"202528550524355", "nome":"LARYSSA LOPES PEREIRA"},
+                {"numero":"19", "matricula":"202528550524861", "nome":"LEONARDO PERES LIDUINO"},
+                {"numero":"20", "matricula":"202528550522220", "nome":"LUCAS AMARAL SOARES DOS SANTOS"},
+                {"numero":"21", "matricula":"202528550522654", "nome":"LUIS GUILHERME SANTOS TARANTO"},
+                {"numero":"22", "matricula":"202528550521097", "nome":"MARIA EDUARDA ALVES DA SILVA"},
+                {"numero":"23", "matricula":"202528550525408", "nome":"MATHEUS VICTOR SALLES FERNANDES SERIO VIEIRA"},
+                {"numero":"24", "matricula":"202528550525831", "nome":"MILENA DA SILVA FERREIRA"},
+                {"numero":"25","matricula":"202528550522573","nome":"NYCOLLE MARTINS DA ROCHA VIEIRA"},
+                {"numero":"26","matricula":"202528550520872","nome":"RAUÃ MUNIZ SILVA"},
+                {"numero":"27","matricula":"202528550526310","nome":"RAYANE LOLI DA SILVA LORENÇO"},
+                {"numero":"28","matricula":"202528550523545","nome":"RAYSSA VITÓRIA VIEIRA DE SOUZA"},
+                {"numero":"29","matricula":"202528550520791","nome":"THAUANE VICTÓRIA BEZERRA PINHEIRO"},
+                {"numero":"30","matricula":"202528550524002","nome":"THÉO SANTOS FERREIRA"},
+                {"numero":"31","matricula":"202528550521844","nome":"YAGO RIBEIRO NEVES"},
+                {"numero":"32","matricula":"202528550521763","nome":"YAN RIBEIRO NEVES"},
+                {"numero":"33","matricula":"202528550522816","nome":"YASMIN CLARA DOS SANTOS MATTOS"},
+                {"numero":"34","matricula":"202528550522492","nome":"YASMIN OLIVEIRA SILVA DE BRITO"},
+                {"numero":"35","matricula":"202558192203110","nome":"ANNA CLARA FERNANDES DO AMARAL VERGUEIRO"},
+                {"numero":"36","matricula":"202528810903490","nome":"GABRIEL PEREIRA DE ALMEIDA"}
+            ],
+            "1004": [
+                {"numero":"01","matricula":"202528550513231","nome":"ÁGHATA VITÓRIA HONORATO CAMILO MARIANO"},
+                {"numero":"02","matricula":"202528550513310","nome":"ANA BEATRIZ COLAR DOS SANTOS"},
+                {"numero":"03","matricula":"202518670866337","nome":"ANA LIZ DOS SANTOS GARCIA"},
+                {"numero":"04","matricula":"202528550517812","nome":"ANNA LUIZA DE SOUZA CUNHA"},
+                {"numero":"05","matricula":"202528550520015","nome":"ANNE CAROLINE CALIXTO CORREA"},
+                {"numero":"06","matricula":"202528550517308","nome":"ANSELMO SANDRE PEREIRA DA SILVA"},
+                {"numero":"07","matricula":"202528550522141","nome":"CAMILLA VICTORIA DAS MERCES ARAUJO CARDOSO"},
+                {"numero":"08","matricula":"202528550516689","nome":"CARLOS NILTON VITOR DA CRUZ"},
+                {"numero":"09","matricula":"202328550481742","nome":"ERIC PATRICK MATIAS MARTINS"},
+                {"numero":"10","matricula":"202428550503210","nome":"ESTEFANE SILVA CAMPELO SAMPAIO"},
+                {"numero":"11","matricula":"202528550521925","nome":"IGOR COSTA LUIZ"},
+                {"numero":"12","matricula":"202528550520449","nome":"JAMILLI VITÓRIA TEIXEIRA DE OLIVEIRA"},
+                {"numero":"13","matricula":"202458192134219","nome":"JOAO GABRIEL SOUZA DA SILVA"},
+                {"numero":"14","matricula":"202528550511296","nome":"JOAO PEDRO SANTOS PEREIRA DA SILVA"},
+                {"numero":"15","matricula":"202528550518037","nome":"JUAN CARLOS GONÇALVES MOTTA SOARES"},
+                {"numero":"16","matricula":"202528550517731","nome":"KALEB HEBRSON NOVAES RODRIGUES"},
+                {"numero":"17","matricula":"202528550523111","nome":"KAUANNE SILVA FERREIRA"},
+                {"numero":"18","matricula":"201921120254282","nome":"KAYLANE DA COSTA VALÊNCIO"},
+                {"numero":"19","matricula":"202528550523030","nome":"KAYLLANE VITÓRIA ALEMÕES ROCHA"},
+                {"numero":"20","matricula":"202528550516840","nome":"LUCAS DOS SANTOS SOUZA"},
+                {"numero":"21","matricula":"202528550515607","nome":"LUIS FABIANO DOS SANTOS DE OLIVEIRA"},
+                {"numero":"22","matricula":"202428550498528","nome":"MÁRCIO SANTOS CARDOSO"},
+                {"numero":"23","matricula":"202528550519351","nome":"MARIA EDUARDA OLIVEIRA DO NASCIMENTO"},
+                {"numero":"24","matricula":"202428810887383","nome":"MARIA EDUARDA DE ARAÚJO MOREIRA DA SILVA"},
+                {"numero":"25","matricula":"202428550496746","nome":"MARIANA DOS SANTOS AGUIAR"},
+                {"numero":"26","matricula":"202528550510648","nome":"MARISTELA BARBOSA DE OLIVEIRA"},
+                {"numero":"27","matricula":"202528550511458","nome":"MATHEUS ALVES RODRIGUES"},
+                {"numero":"28","matricula":"202528550519947","nome":"MIGUEL GOMES DE ARAÚJO"},
+                {"numero":"29","matricula":"202428690540209","nome":"PEDRO HENRIQUE ALVES MAGNANI"},
+                {"numero":"30","matricula":"202428550507888","nome":"PEDRO THIAGO AMORIM LINO"},
+                {"numero":"31","matricula":"202328550487783","nome":"RAYANNE DA SILVA FERREIRA DO CARMO"},
+                {"numero":"32","matricula":"202428550508183","nome":"RENAN VINICIUS DEFELIPPE DIAS"},
+                {"numero":"33","matricula":"202528550517499","nome":"RENATO SANDRE PEREIRA DA SILVA"},
+                {"numero":"34","matricula":"202528550516255","nome":"RODRIGO DA SILVA RIBEIRO"},
+                {"numero":"35","matricula":"202428550502910","nome":"SOFIA DOS SANTOS BARBOSA"},
+                {"numero":"36","matricula":"202528550529748","nome":"VICTOR HUGO JESUS ROCHA"},
+                {"numero":"37","matricula":"202528550519785","nome":"YASMIN SILVA DOS SANTOS"},
+                {"numero":"38","matricula":"202307590360757","nome":"YASMIN VITORIA DALLEDONNE DA SILVA"},
+                {"numero":"39","matricula":"202528550517910","nome":"YURI CONCEIÇÃO DE SOUZA"},
+                {"numero":"40","matricula":"202528550511539","nome":"YURI DE SANTANA DOS ANJOS"},
+                {"numero":"41","matricula":"200909770055204","nome":"LUCAS AGUIAR SOUZA"},
+                {"numero":"42","matricula":"202428810887545","nome":"TIPHANNI BARBOSA DOS SANTOS PEDRO"},
+                {"numero":"43","matricula":"202328810874404","nome":"THIAGO CRISTOPHER DA SILVA PADILHA"},
+                {"numero":"44","matricula":"202528550529152","nome":"RAFAELLA MORAES SANT'ANA"},
+                {"numero":"45","matricula":"202558192196997","nome":"JHULY CESARIO DE SOUZA NUNES"},
+                {"numero":"46","matricula":"202528550530088","nome":"VITÓRIA LUIZA VIEIRA DE OLIVEIRA"},
+                {"numero":"47","matricula":"202228550474310","nome":"KAYKI SILVA MONTEIRO"},
+                {"numero":"48","matricula":"202528550512349","nome":"KAYLLANE SILVA RUFINO BARBOSA"}
+            ],
+            "1005": [
+                {"numero":"01","matricula":"202528550531051","nome":"ALEXANDRE LIMA CIRINO"},
+                {"numero":"02","matricula":"202528550523707","nome":"BRENDA VITÓRIA DA SILVA ARAUJO"},
+                {"numero":"03","matricula":"202558192201745","nome":"CAUÃ MOISES LYRIO DA SILVA"},
+                {"numero":"04","matricula":"202528550527613","nome":"DOMINIQUE VICTORIA DOS SANTOS ANDRADE"},
+                {"numero":"05","matricula":"202528550528938","nome":"EMILLY PEREIRA DE JESUS"},
+                {"numero":"06","matricula":"202528550524436","nome":"GIOVANA DE SOUSA ALVES"},
+                {"numero":"07","matricula":"202528550527885","nome":"GUILHERME DE OLIVEIRA FEITOSA"},
+                {"numero":"08","matricula":"202528550525165","nome":"GUILHERME GONÇALVES DA SILVA"},
+                {"numero":"09","matricula":"202528550526137","nome":"HAGTA CRISTINE DE ALMEIDA BARBOSA"},
+                {"numero":"10","matricula":"202458192130061","nome":"IZABELLA KAUANY VERÍSSIMO GOMES"},
+                {"numero":"11","matricula":"202528550527532","nome":"JHONATAN DA SILVA DE OLIVEIRA"},
+                {"numero":"12","matricula":"202528550524940","nome":"JONATHAN DA SILVA DE SOUSA"},
+                {"numero":"13","matricula":"202528550527291","nome":"JONATHAN PHELLIPE DE CASTRO MORAES"},
+                {"numero":"14","matricula":"202458192131210","nome":"KAMILY GOMES DA COSTA LOVATE"},
+                {"numero":"15","matricula":"202528550525246","nome":"KAUÃ LIMA RIBEIRO DUARTE"},
+                {"numero":"16","matricula":"202558192200692","nome":"KAUANY VITÓRIA DA SILVA"},
+                {"numero":"17","matricula":"202528550526218","nome":"KAUANY VITÓRIA DA SILVA BRUNO"},
+                {"numero":"18","matricula":"202528550528776","nome":"KAYLAN LUCAS DA SILVA FRAZÃO"},
+                {"numero":"19","matricula":"202528550524610","nome":"LUCIENE VITÓRIA OLIVEIRA VACCARI DOS SANTOS"},
+                {"numero":"20","matricula":"202528550524193","nome":"LUIZ FERNANDO DE OLIVEIRA CARVALHO"},
+                {"numero":"21","matricula":"202528550527370","nome":"LUIZA MELL OLIVEIRA DA SILVA CANDIDO"},
+                {"numero":"22","matricula":"202528550526481","nome":"MANUELLA MARTINS DE SOUZA FIDELIS"},
+                {"numero":"23","matricula":"202528550525750","nome":"MARCOS GABRIEL DOS SANTOS COSTA"},
+                {"numero":"24","matricula":"202528550527028","nome":"MATHIAS SILVA TAVARES"},
+                {"numero":"25","matricula":"202528550526560","nome":"MURILO DUARTE PACHECO DA SILVA"},
+                {"numero":"26","matricula":"202528550528010","nome":"NICOLLY SANTANA DUARTE"},
+                {"numero":"27","matricula":"202528550528180","nome":"PÂMELA VITÓRIA BARBOSA MARTINS DE FREITAS"},
+                {"numero":"28","matricula":"202528550524789","nome":"RAISSA CRISTINA ARAUJO DE FRANÇA"},
+                {"numero":"29","matricula":"202528550525599","nome":"RAQUEL LOPES MIGUEL"},
+                {"numero":"30","matricula":"202528550532617","nome":"RYAN ANDRADE DIAS DOS SANTOS"},
+                {"numero":"31","matricula":"202528550524517","nome":"VITORIA DOS SANTOS MACHADO"},
+                {"numero":"32","matricula":"202528550527710","nome":"YURI FERNANDO RIBEIRO BERNARDO"},
+                {"numero":"33","matricula":"202528550515798","nome":"RENNAN RODRIGUES BATISTA"},
+                {"numero":"34","matricula":"202528550533346","nome":"MOISES OLIVEIRA XAVIER"},
+                {"numero":"35","matricula":"202528550533427","nome":"MARCOS HENRIQUE MARTINS BARCELOS"},
+                {"numero":"36","matricula":"202528550533508","nome":"ANDREIA VITORIA RODRIGUES LIMA"},
+                {"numero":"37","matricula":"202405220751352","nome":"KARLLA VITHÓRIA DE SOUZA DA CONCEIÇÃO"},
+                {"numero":"38","matricula":"202428810902013","nome":"MARIANA JORGENA OLIVEIRA XAVIER"},
+                {"numero":"39","matricula":"202528810913372","nome":"MARCUS VINÍCIUS DE OLIVEIRA CALVET"},
+                {"numero":"40","matricula":"202518670866337","nome":"ANA LIZ DOS SANTOS GARCIA"},
+                {"numero":"41","matricula":"202558192204922","nome":"LARISSA BARBOSA COELHO DA ROCHA"},
+                {"numero":"42","matricula":"202328550492353","nome":"MARCELO DARLAN DA FONTE PORTO"}
+            ],
+            "1006": [
+                {"numero":"01","matricula":"202528550530169","nome":"AGHATA FERNANDES MORAIS"},
+                {"numero":"02","matricula":"202528550529901","nome":"ANA BEATRIZ TORRES DE ABREU"},
+                {"numero":"03","matricula":"202528550530401","nome":"ANTÔNIO GUILHERME LIMA CABRAL"},
+                {"numero":"04","matricula":"202528550530754","nome":"BEATRIZ VELEZO DOS SANTOS"},
+                {"numero":"05","matricula":"202528550532374","nome":"BRENDA GONZAGA DO NASCIMENTO"},
+                {"numero":"06","matricula":"202528550530241","nome":"JUAN SANTOS CAMARA"},
+                {"numero":"07","matricula":"202528550532293","nome":"KAIQUE NEVES FRAGA"},
+                {"numero":"08","matricula":"202458192167494","nome":"KAROLAINE VITÓRIA DA CONCEIÇÃO DA COSTA FRANCO"},
+                {"numero":"09","matricula":"202458192185042","nome":"LUAN VINÍCIUS DOS SANTOS ARAUJO"},
+                {"numero":"10","matricula":"202528550531807","nome":"LUCAS CARDOSO CHAVIE"},
+                {"numero":"11","matricula":"202558192230176","nome":"MATHEUS FELIPE CHAVES BRITO"},
+                {"numero":"12","matricula":"202328550494488","nome":"RAQUEL ALMEIDA DOS SANTOS"},
+                {"numero":"13","matricula":"202528550530592","nome":"ROGER CANDEZ FIDELIS SILVA"},
+                {"numero":"14","matricula":"202528550530673","nome":"RUAN CARLOS CARDOSO MARIA"},
+                {"numero":"15","matricula":"202528550530916","nome":"WALLYSON GABRIEL ALVES DE FREITAS"},
+                {"numero":"16","matricula":"202528550531998","nome":"YASMIN DE OLIVEIRA FIGUEIREDO"},
+                {"numero":"17","matricula":"202528810906406","nome":"ARTHUR MARQUES DA COSTA"},
+                {"numero":"18","matricula":"202528810911914","nome":"EMANUELLE VITÓRIA DE ALMEIDA VICENTE"},
+                {"numero":"19","matricula":"202558192230176","nome":"PEDRO HENRIQUE PESSOA MALHÃO"},
+                {"numero":"20","matricula":"202458192139016","nome":"ANA LUIZA SANTOS LOVATE"},
+                {"numero":"21","matricula":"202528550533265","nome":"JHONATAN DE ALMEIDA DA SILVA"},
+                {"numero":"22","matricula":"202528701028041","nome":"KAIO TAYSON DA SILVA SOUZA"},
+                {"numero":"23","matricula":"202558192202202","nome":"DIOGO SACRAMENTO DE SOUZA FILHO"},
+                {"numero":"24","matricula":"202528550510310","nome":"KAIK LUCAS SOUZA AMARALO"}
+            ],
+            "1007": [
+                {"numero":"01","matricula":"202528550520521","nome":"ANA BEATRIZ LOURENÇO DA SILVA"},
+                {"numero":"02","matricula":"202428550507101","nome":"ANNA BEATRIZ SOARES DE CARVALHO"},
+                {"numero":"03","matricula":"202458192130221","nome":"BRENDA CRISTINA DE OLIVEIRA DA SILVA"},
+                {"numero":"04","matricula":"202528550521682","nome":"CAROLINE VITÓRIA DO NASCIMENTO PINTO"},
+                {"numero":"05","matricula":"202528550511377","nome":"DAVI PAULINO FERNANDES"},
+                {"numero":"06","matricula":"202328550483605", "nome":"DEBORAH CRISTINA FERREIRA E SILVA"},
+                {"numero":"07","matricula":"202428550496231", "nome":"DEYVID PORTUGAL KUSTER MOURA"},
+                {"numero":"08","matricula":"202428550509155", "nome":"ENZO GABRIEL DO CARMO DE MELO BATISTA"},
+                {"numero":"09","matricula":"201911851077876", "nome":"EVERTON DOS SANTOS DA SILVA"},
+                {"numero":"10","matricula":"202458192132003", "nome":"FELIPE GABRIEL DOS SANTOS SOUZA"},
+                {"numero":"11","matricula":"202358192045309", "nome":"GEOVANNA KETLEN GRAMOSA MELO SEREJO"},
+                {"numero":"12","matricula":"202458192122636", "nome":"HALLANA AZEVEDO LACERDA"},
+                {"numero":"13","matricula":"202528550517571", "nome":"IRYS ALMAGRO CARDOSO"},
+                {"numero":"14","matricula":"202428550506644", "nome":"JAIR CARLOS NETO JUNIOR"},
+                {"numero":"15","matricula":"202528550527451", "nome":"JEAN LUCAS DA SILVA CAZÉ"},
+                {"numero":"16","matricula":"202528550525671", "nome":"JENNIPHER VITORIA DA SILVA GOMES"},
+                {"numero":"17","matricula":"202328550490910", "nome":"JOÃO PEDRO SILVA"},
+                {"numero":"18","matricula":"202358192078231", "nome":"JOÃO VICTOR DA SILVA MONTEIRO"},
+                {"numero":"19","matricula":"202528550527109", "nome":"JONAS DE ANDRADE DA CRUZ"},
+                {"numero":"20","matricula":"202358192087060", "nome":"JUAN GABRYEL PEDROSA DE OLIVEIRA"},
+                {"numero":"21","matricula":"202528550520953", "nome":"LAUANNY CARDOSO DE FARIAS"},
+                {"numero":"22","matricula":"202528550522910", "nome":"LEANDRO DA SILVA BATISTA"},
+                {"numero":"23","matricula":"202558192231652", "nome":"LUCAS GABRIEL LIMA DE ARRUDA"},
+                {"numero":"24","matricula":"202328711241578", "nome":"MARIANE DA SILVA BERNARDES"},
+                {"numero":"25","matricula":"202369411976065", "nome":"NADIA CASTORINO DE SOUZA"},
+                {"numero":"26","matricula":"202428550507020", "nome":"NICOLAS VINICIOS BRAGA VICENTE"},
+                {"numero":"27","matricula":"202428550507535", "nome":"RAÍSSA ALVES DE OLIVEIRA"},
+                {"numero":"28","matricula":"202528550521331", "nome":"RAYSSA DIAS BARBOSA DE OLIVEIRA"},
+                {"numero":"29","matricula":"202428550506310", "nome":"RIAN DE ARAUJO SANT'ANNA"},
+                {"numero":"30","matricula":"202428810896455", "nome":"RONALD SOARES MARTINS"},
+                {"numero":"31","matricula":"202328810886844", "nome":"RUAN OLIVEIRA DA SILVA BENTO"},
+                {"numero":"32","matricula":"202528550520110", "nome":"SAMARA HELOISA NASCIMENTO SILVA"},
+                {"numero":"33","matricula":"202528550526722", "nome":"SHAUANA OLIVEIRA DOS SANTOS"},
+                {"numero":"34","matricula":"202528550514473", "nome":"THACIANY FRAZÃO DO ESPIRITO SANTO"},
+                {"numero":"35","matricula":"202528550519270", "nome":"THIAGO VINICIUS BERNARDINO LEITE"},
+                {"numero":"36","matricula":"202528550510567","nome":"WALLACE VENTURA DE PAULA"},
+                {"numero":"37","matricula":"202458192135967","nome":"WANDERSON MATHEUS DE OLIVEIRA SOUZA"},
+                {"numero":"38","matricula":"202328550483524","nome":"WENDELL RODRIGUES GAMA"},
+                {"numero":"39","matricula":"202328810873866","nome":"YAGO GOMES SILVA"},
+                {"numero":"40","matricula":"202528550526641","nome":"YHAN VIEIRA DA SILVA"},
+                {"numero":"41","matricula":"202458192130817","nome":"NATHALIA YASMIN DA SILVA MARANHÃO"},
+                {"numero":"42","matricula":"202228550477153","nome":"ALLAN PEDRO DOS SANTOS SILVA"},
+                {"numero":"43","matricula":"202428810899047","nome":"LUIZ FELIPE DO NASCIMENTO DA CONCEIÇÃO"},
+                {"numero":"44","matricula":"202458192161968","nome":"MILENE VITÓRIA DIAS DE OLIVEIRA"},
+                {"numero":"45","matricula":"202528550527710","nome":"YURI FERNANDO RIBEIRO BERNARDO"},
+                {"numero":"46","matricula":"202328810870336","nome":"GEOVANA CRISTINA OLIVEIRA DA SILVA"},
+                {"numero":"47","matricula":"202428550504439","nome":"ANA BEATRIZ CONCEIÇÃO MOURA"},
+                {"numero":"48","matricula":"202428810890767","nome":"KAYO SANTANA CAVALCANTE NEVES"},
+                {"numero":"49","matricula":"202428810899047","nome":"LUIZ FELIPE DO NASCIMENTO DA CONCEIÇÃO"},
+                {"numero":"50","matricula":"202528810904896","nome":"SHAUAN BARBELOS DE OLIVEIRA"}
+            ],
+            "1008": [
+                {"numero":"01","matricula":"202428550505087","nome":"ALEXSANDRO SILVA DOS SANTOS"},
+                {"numero":"02","matricula":"202458192115508","nome":"ANA CLARA DE OLIVEIRA FERREIRA"},
+                {"numero":"03","matricula":"202458192176310","nome":"ANA JULLYA MONTEIRO DE OLIVEIRA"},
+                {"numero":"04","matricula":"202318670807540","nome":"ANA VITÓRIA DOS SANTOS DE CARVALHO"},
+                {"numero":"05","matricula":"202558192206542","nome":"BRENDA VICTORIA ALVES DOS SANTOS BEZERRA"},
+                {"numero":"06","matricula":"202418670839988","nome":"BRUNA GIAROLA DE OLIVEIRA"},
+                {"numero":"07","matricula":"202528550527966","nome":"CARLOS EDUARDO DA SILVA RODRIGUES"},
+                {"numero":"08","matricula":"202458192174350","nome":"CAUAN VITOR LOURENÇO ALVES"},
+                {"numero":"09","matricula":"202428771094756","nome":"CAUANE CRISTHINE LOPES DE AMORIM"},
+                {"numero":"10","matricula":"202528550528504","nome":"DANIEL MONTEIRO VICTALINO"},
+                {"numero":"11","matricula":"202528550531564","nome":"DJULIANY LEITE ALMEIDA"},
+                {"numero":"12","matricula":"202458192163316","nome":"FABRICIO SANTOS DA SILVA"},
+                {"numero":"13","matricula":"202528711322351","nome":"FAGNER CRISTIANO DA SILVA ROCHA"},
+                {"numero":"14","matricula":"202528550528423","nome":"HANAN CANDIERA PAVESI CARVALHO SANTOS"},
+                {"numero":"15","matricula":"202458192129721","nome":"JENNIFER GOUVEIA DA CONCEIÇÃO"},
+                {"numero":"16","matricula":"202528550531130","nome":"JOÃO GABRIEL FEITOSA"},
+                {"numero":"17","matricula":"202458192167060","nome":"JOÃO GUILHERME MARIANO BERNARDO"},
+                {"numero":"18","matricula":"202428550509902","nome":"JOÃO VITOR DA SILVA DE SOUZA"},
+                {"numero":"19","matricula":"202428550500018","nome":"KAILLANY GOMES PEREIRA"},
+                {"numero":"20","matricula":"202528550531211","nome":"KAIQUE FERREIRA BARBOSA"},
+                {"numero":"21","matricula":"202528550512500","nome":"KAMILLY VITÓRIA MELO DOS SANTOS"},
+                {"numero":"22","matricula":"202528550528857","nome":"KAMYLLE DE CARVALHO MONSORES"},
+                {"numero":"23","matricula":"202358192051112","nome":"KAUÃ WILLIAN GOMES FÉLIX"},
+                {"numero":"24","matricula":"202328810871571","nome":"KAUÃ ZAMBE DE JESUS"},
+                {"numero":"25","matricula":"202528550531310","nome":"KAYLLANE MICAELLY SOUZA BARBOSA"},
+                {"numero":"26","matricula":"202528550529233","nome":"LARISSA DOS SANTOS EUGÊNIO DE PONTES"},
+                {"numero":"27","matricula":"202528550529586","nome":"LAVÍNYA CRISTINE VIEIRA DE LIMA"},
+                {"numero":"28","matricula":"202528550528695","nome":"LIS LARA DE JESUS"},
+                {"numero":"29","matricula":"202528550529829","nome":"LUAN FREITAS SERPA"},
+                {"numero":"30","matricula":"202528550529667","nome":"LUCAS DUARTE XAVIER"},
+                {"numero":"31","matricula":"202528550531483","nome":"LUIZ VICTÓRIO MARCOLINO DOS SANTOS"},
+                {"numero":"32","matricula":"202458192120773","nome":"MARCELE DE SOUZA DASINGER"},
+                {"numero":"33","matricula":"202518771046777","nome":"MARIA EDUARDA FREITAS DA SILVA"},
+                {"numero":"34","matricula":"202418670852062","nome":"MARYA CLARA JESUS DE OLIVEIRA"},
+                {"numero":"35","matricula":"202518001290810","nome":"MATHEUS LISIARIO DE JESUS"},
+                {"numero":"36","matricula":"202428790376680","nome":"MIRELLA VIEIRA DE AGUIAR SOARES"},
+                {"numero":"37","matricula":"202528550529152","nome":"RAFAELLA MORAES SANT'ANA"},
+                {"numero":"38","matricula":"202528550530835","nome":"RAYSSA FÉLIX DE SOUSA"},
+                {"numero":"39","matricula":"202328550491381","nome":"SABRINI FERREIRA MARTINS"},
+                {"numero":"40","matricula":"202528810907488","nome":"TIFANY OLIVEIRA DOS SANTOS"},
+                {"numero":"41","matricula":"202428550495693","nome":"VICTORIA DAS MERCES ARAÚJO CARDOSO"},
+                {"numero":"42","matricula":"202458192143471","nome":"VICTÓRIA KARINE DA SILVA REIS"},
+                {"numero":"43","matricula":"202528550530088","nome":"VITÓRIA LUIZA VIEIRA DE OLIVEIRA"},
+                {"numero":"44","matricula":"202528550528261","nome":"YASMIM KAMILLY DA SILVA SANTOS"},
+                {"numero":"45","matricula":"202528550522141","nome":"CAMILLA VICTORIA DAS MERCES ARAUJO CARDOSO"},
+                {"numero":"46","matricula":"202428550504439","nome":"ANA BEATRIZ CONCEIÇÃO MOURA"},
+                {"numero":"47","matricula":"202528550513825","nome":"TAYLA CAROLINE CONCEIÇÃO MOURA"},
+                {"numero":"48","matricula":"202528550522141","nome":"CAMILLA VICTORIA DAS MERCES ARAUJO CARDOSO"},
+                {"numero":"49","matricula":"202528550532021","nome":"LAYSA MYLLENA FELIX FERRAZ"},
+                {"numero":"50","matricula":"202258192002522", "nome":"ISABELE VITORIA GUIMARÃES DE CARVALHO"},
+                {"numero":"51","matricula":"202528810911590", "nome":"MAYARA CARVALHO DA CUNHA"},
+                {"numero":"52","matricula":"202328810880641", "nome":"ANA CAROLINA DE JESUS FIDELIS"},
+                {"numero":"53","matricula":"202318001207032", "nome":"ANA CLARA MATOS DE BARROS"}
+            ],
+            "1009": [
+                {"numero":"01","matricula":"202458192117209","nome":"ANA CAROLINA ROZA DOS SANTOS"},
+                {"numero":"02","matricula":"202528550532102","nome":"ANA JÚLIA CAMPELO SAMPAIO DOS SANTOS"},
+                {"numero":"03","matricula":"202418771016545","nome":"BEATRIZ OLIVEIRA SANTANA"},
+                {"numero":"04","matricula":"202458192118523","nome":"CHRISTIAN CALIXTO DE ABREU"},
+                {"numero":"05","matricula":"202458192166846","nome":"DIOGO SILVA DE PAULA"},
+                {"numero":"06","matricula":"202528550522301","nome":"ITALO ARAUJO DE SOUZA"},
+                {"numero":"07","matricula":"202528550531726","nome":"JEAN CARLOS SOUZA BELMIRO"},
+                {"numero":"08","matricula":"202528550532710","nome":"JOÃO PEDRO FERREIRA DA SILVA PEREIRA"},
+                {"numero":"09","matricula":"202428711308717","nome":"JULIANE BORGES SEVERIANO"},
+                {"numero":"10","matricula":"202458192165955","nome":"KAMILY SOARES DA SILVA"},
+                {"numero":"11","matricula":"202228550474310","nome":"KAYKI SILVA MONTEIRO"},
+                {"numero":"12","matricula":"202528550532021","nome":"LAYSA MYLLENA FELIX FERRAZ"},
+                {"numero":"13","matricula":"202016990370857","nome":"LORRAN VICTOR DIAS DOS SANTOS"},
+                {"numero":"14","matricula":"202528550532536","nome":"LUISA BATISTA DE FREITAS"},
+                {"numero":"15","matricula":"202328810882423","nome":"MARIA GABRIELLA DOS ANJOS DA CONCEIÇÃO FREITAS"},
+                {"numero":"16","matricula":"202458192175837","nome":"MARIA LETÍCIA FELIX FERRAZ"},
+                {"numero":"17","matricula":"202528550531645","nome":"MAYSA VITÓRIA ARAÚJO DE ALMEIDA"},
+                {"numero":"18","matricula":"202469412056810","nome":"MILENA SILVA DE ARAUJO"},
+                {"numero":"19","matricula":"202428550508851","nome":"NICOLAS SANCHES FERNANDES DE SOUZA"},
+                {"numero":"20","matricula":"202528550512853","nome":"PABLO ALEXANDRE COSTA BERNARDO"},
+                {"numero":"21","matricula":"202358192060960","nome":"RAYANE KELLY ALVES DA SILVA"},
+                {"numero":"22","matricula":"202358192061266","nome":"RYAN ESTEVAM VITOR DOMINGOS"},
+                {"numero":"23","matricula":"202528550532889","nome":"THIAGO DE SOUZA INOJOSA"},
+                {"numero":"24","matricula":"202528550524274","nome":"YASMIN VITÓRIA DE OLIVEIRA CARDOSO"},
+                {"numero":"25","matricula":"202558192235310","nome":"MARCIO VITOR RODRIGUES BARRETO"},
+                {"numero":"26","matricula":"202528810903910","nome":"JUAN DOS SANTOS OLIVEIRA"},
+                {"numero":"27","matricula":"202428711294074","nome":"INGRID AMERICO DOS REIS AROUCA"},
+                {"numero":"28","matricula":"202528550520287","nome":"BRYAM PEREIRA DE LIMA"},
+                {"numero":"29","matricula":"202428711268669","nome":"KAUÃ GUILHERME RODRIGUES DE MIRANDA"},
+                {"numero":"30","matricula":"202458192161968","nome":"MILENE VITÓRIA DIAS DE OLIVEIRA"},
+                {"numero":"31","matricula":"202528550533184","nome":"KATHLEEN VITÓRIA BATISTA ANTONIO"},
+                {"numero":"32","matricula":"202528550527710","nome":"YURI FERNANDO RIBEIRO BERNARDO"},
+                {"numero":"33","matricula":"202558192216939","nome":"THAYENE LORENA RIBEIRO DOS SANTOS"},
+                {"numero":"34","matricula":"202428550507454","nome":"ANA CLARA VIEIRA DE SOUZA"},
+                {"numero":"35","matricula":"202458192133591","nome":"YASMIN VITÓRIA MIRANDA FIDELIS"},
+                {"numero":"36","matricula":"202528550533010","nome":"RAFAEL ALVES OUVERNEY"},
+                {"numero":"37","matricula":"202528550526310","nome":"RAYANE LOLI DA SILVA LOURENÇO"},
+                {"numero":"38","matricula":"202558192210736", "nome":"EDSON MIGUEL REIS DE SOUZA"},
+                {"numero":"39","matricula":"202528550532021", "nome":"LAYSA MYLLENA FELIX FERRAZ"}
+            ],
+            "2001": [
+                {"numero":"01", "matricula":"202428550498870", "nome":"AMANDA DE SOUZA MARINHO"},
+                {"numero":"02", "matricula":"202428550496150", "nome":"ANA BEATRIZ AMORIM FERREIRA"},
+                {"numero":"03", "matricula":"202428550500441", "nome":"ANA BEATRIZ SOUZA DOS SANTOS"},
+                {"numero":"04", "matricula":"202428550504277", "nome":"BEATRIZ LIMA SANTOS"},
+                {"numero":"05", "matricula":"202428550499842", "nome":"BRYAN ROBERTO AMORIM DE OLIVEIRA"},
+                {"numero":"06", "matricula":"202428550503386", "nome":"CAYQUE RODRIGUES GALVÃO REIS"},
+                {"numero":"07", "matricula":"202428550495189", "nome":"DERLAN CARLOS BELTRÃO GOMES"},
+                {"numero":"08", "matricula":"202428550495261", "nome":"DIOGO GOMES DE ANDRADE"},
+                {"numero":"09", "matricula":"202428550497718", "nome":"DIRCEU PADILHA AMERICO DA ASSUNÇÃO"},
+                {"numero":"10", "matricula":"202328550481661", "nome":"EDUARDO BRUNO BORGES DA COSTA"},
+                {"numero":"11", "matricula":"202428550495855", "nome":"EMANUELE GAMA DA SILVA"},
+                {"numero":"12", "matricula":"202328810876710", "nome":"FELIPHE GABRIEL BEZERRA RAMOS"},
+                {"numero":"13", "matricula":"202428550495774", "nome":"GABRIEL NASCIMENTO DO COUTO"},
+                {"numero":"14", "matricula":"202458192113998", "nome":"GABRIELY BRAZ NANTES E SOUZA"},
+                {"numero":"15", "matricula":"202428550504862", "nome":"GUSTAVO DA SILVA SANTOS"},
+                {"numero":"16", "matricula":"202458192149674", "nome":"JAQUELAYNE TARGINO DOS SANTOS"},
+                {"numero":"17", "matricula":"202328550482714", "nome":"JOÃO VITOR BARBOSA ARAUJO"},
+                {"numero":"18", "matricula":"202428550496410", "nome":"JOÃO VITOR FERREIRA MENDES DA SILVA"},
+                {"numero":"19", "matricula":"202428550498447", "nome":"JOÃO WILLIAN FERNANDES DE SANTANA"},
+                {"numero":"20", "matricula":"202428550504781", "nome":"KAUA NELSON LOPES COUTINHO"},
+                {"numero":"21", "matricula":"202428550501510", "nome":"LEONARDO FROTA DOS SANTOS LOIOLA"},
+                {"numero":"22","matricula":"202428550496827","nome":"MARCOS VINICIUS ROSA"},
+                {"numero":"23","matricula":"202528550521259","nome":"MARIA EDUARDA DE SOUZA PONCIANO DOS SANTOS"},
+                {"numero":"24","matricula":"202428550503971","nome":"MARIO LUIZ DA SILVA SANTOS JUNIOR"},
+                {"numero":"25","matricula":"202428550498951","nome":"MARLON DE SOUZA ROCHA"},
+                {"numero":"26","matricula":"202358192062742","nome":"RUTE DOS SANTOS DE AZEVEDO"},
+                {"numero":"27","matricula":"202428550499923","nome":"RYAN LUCAS MIRANDA NUNES"},
+                {"numero":"28","matricula":"202428550498366","nome":"RYLLARY GABRYELY AZEVEDO DE OLIVEIRA"},
+                {"numero":"29","matricula":"202328550487430","nome":"SARA CRISTINA DA SILVA SANTOS"},
+                {"numero":"30","matricula":"202428550497122","nome":"THAYNÃ RODRIGUES DE LIMA MONTEIRO"},
+                {"numero":"31","matricula":"202428550497394","nome":"THIAGO VICTOR VIEIRA AMORIM"},
+                {"numero":"32","matricula":"202428790373071","nome":"WESLLEY BARBOSA NASCIMENTO"},
+                {"numero":"33","matricula":"202228550470736","nome":"YASMIM VITORIA DE OLIVEIRA FONTES"},
+                {"numero":"34","matricula":"202428550495340","nome":"YASMIN ARAÚJO SANT' ANNA"},
+                {"numero":"35","matricula":"202428550496665","nome":"YURI DOS SANTOS AGUIAR"},
+                {"numero":"36","matricula":"202228550475967","nome":"ANGELO GABRIEL DA SILVA MENEZES"},
+                {"numero":"37","matricula":"202328550488755","nome":"KAUAN PEREIRA DA PAZ"},
+                {"numero":"38","matricula":"202318670810924","nome":"PEDRO LESSA ALVES"},
+                {"numero":"39","matricula":"202428690540391","nome":"JUAN BRAZ DA SILVA"},
+                {"numero":"40","matricula":"202458192137153","nome":"LARISSA DOS SANTOS BONASSO"},
+                {"numero":"41","matricula":"202328550486469","nome":"NOEMI DIAS DA CUNHA"},
+                {"numero":"42","matricula":"202428550497810","nome":"CRISTYAN ARAUJO DE FREITAS CAMACHO"},
+                {"numero":"43","matricula":"202158191937556","nome":"JAMILLE CRISTINA LOPES DA SILVA"},
+                {"numero":"44","matricula":"202428550504358","nome":"KAYQUE LEANDRO ARAUJO ANTUNES"},
+                {"numero":"45","matricula":"202458192172307","nome":"JONATHAN CHRISTIAN DOS SANTOS CAMPOS"},
+                {"numero":"46","matricula":"202208011063269","nome":"JOÃO PEDRO PONTES DA SILVA"},
+                {"numero":"47","matricula":"202458192156964","nome":"JOÃO VICTOR DOS SANTOS"}
+            ],
+            "2002": [
+                {"numero":"01", "matricula":"202128550460378", "nome":"ADRYENE MARIA ALVES DE SOUZA"},
+                {"numero":"02", "matricula":"202418670848464", "nome":"ANA CLARA LOTERO DE CASTRO BELCHIOR"},
+                {"numero":"03", "matricula":"202428550500522", "nome":"ANA JÚLIA PEIXOTO DA SILVA CAMPOS"},
+                {"numero":"04", "matricula":"202428810893278", "nome":"ANDRE CUSTODIO MOREIRA"},
+                {"numero":"05", "matricula":"202428550499680", "nome":"ANDRE FELIPHE DA SILVA GOMES"},
+                {"numero":"06", "matricula":"202428550503548", "nome":"ANDRESSA NORBERTO LEITE DA SILVA"},
+                {"numero":"07", "matricula":"202428550500281", "nome":"ANI GABRIELLE RODRIGUES RAMOS"},
+                {"numero":"08", "matricula":"202428550502738", "nome":"ARTHUR SOUSA DE AMORIM"},
+                {"numero":"09", "matricula":"202428550505321", "nome":"CAMILLA DE LIMA JOANA"},
+                {"numero":"10", "matricula":"202428550500875", "nome":"CAUÃ FERREIRA"},
+                {"numero":"11", "matricula":"202428550502061", "nome":"EDGAR LUIZ DA SILVA LEAL"},
+                {"numero":"12", "matricula":"202428550500794", "nome":"EMILLY BEATRIZ DOS SANTOS VIANA"},
+                {"numero":"13", "matricula":"202328550481410", "nome":"GABRIEL JOSÉ DOS SANTOS OLIVEIRA"},
+                {"numero":"14", "matricula":"202428550501766", "nome":"GEOVANNA SOLEDADE LIBERATO"},
+                {"numero":"15", "matricula":"202428550500110", "nome":"GUSTAVO GOMES MOREIRA"},
+                {"numero":"16", "matricula":"202428550501685", "nome":"GUSTAVO SOLEDADE LIBERATO"},
+                {"numero":"17","matricula":"202428550505915","nome":"IGOR VINICIUS DE LIMA SANTOS"},
+                {"numero":"18","matricula":"202328550481904","nome":"INGRID PAULA DE ARAUJO"},
+                {"numero":"19","matricula":"202128550462410","nome":"KAILANE JARDIM DE ARAÚJO"},
+                {"numero":"20","matricula":"202328550484253","nome":"KAIO CARDOZO SOUZA"},
+                {"numero":"21","matricula":"202428550504005","nome":"KAUAN BARCELLOS COSTA"},
+                {"numero":"22","matricula":"202428550506563","nome":"KAYKE ALVES DA MATA"},
+                {"numero":"23","matricula":"202428550502495","nome":"KELSON CAMPOS TOMAZ"},
+                {"numero":"24","matricula":"202428810891811","nome":"LORENA KAROLINA DINIZ PEREIRA"},
+                {"numero":"25","matricula":"202418670835801","nome":"MARCOS BARBOSA DA SILVA"},
+                {"numero":"26","matricula":"202428550502657","nome":"MARIA EDUARDA NASCIMENTO DA CONCEIÇÃO"},
+                {"numero":"27","matricula":"202428550503467","nome":"MARIA VITÓRIA DE ABREU SILVA"},
+                {"numero":"28","matricula":"202428550506059","nome":"PEDRO HENRIQUE FERREIRA DE SOUSA"},
+                {"numero":"29","matricula":"202428550501928","nome":"RAFAELLY SILVA DOS SANTOS"},
+                {"numero":"30","matricula":"202428550503629","nome":"STEPHANY CAROLINE DE SOUZA VIDAL"},
+                {"numero":"31","matricula":"202428550501413","nome":"THAUANY CONCEIÇÃO SOARES"},
+                {"numero":"32","matricula":"202428550501332","nome":"YASMIM SIQUEIRA RAMOS"},
+                {"numero":"33","matricula":"202428550503890","nome":"AUGUSTO CÉSAR DE SOUZA LOBO"},
+                {"numero":"34","matricula":"202428550505672","nome":"BEATRIZ STEPHANE CALAGO DE MENDONÇA"},
+                {"numero":"35","matricula":"202417980924901","nome":"NELSON VINICIUS DA CUNHA GOMES DA SILVA"},
+                {"numero":"36","matricula":"202328550489727","nome":"MARIA EDUARDA LARROQUE AMARAL"},
+                {"numero":"37","matricula":"202328550486469","nome":"NOEMI DIAS CUNHA"},
+                {"numero":"38","matricula":"202328550490148","nome":"CAIO MENEZES DOS SANTOS"},
+                {"numero":"39","matricula":"202258191975535","nome":"ANA BEATRIZ AMARAL DOS SANTOS"},
+                {"numero":"40","matricula":"202428550503890","nome":"AUGUSTO CÉSAR DE SOUZA LOBO"},
+                {"numero":"41","matricula":"202328550483011","nome":"KARLOS EDUARDO LIMA TAVARES"},
+                {"numero":"42","matricula":"202428550495189","nome":"DERLAN CARLOS BELTRÃO GOMES"},
+                {"numero":"43","matricula":"202418771025617","nome":"LAURO HENRIQUE ARAUJO PONTES"},
+                {"numero":"44","matricula":"202328550485225","nome":"THAYANE EVELLYN GONÇALVES PEREIRA"}
+            ],
+            "2003": [
+                {"numero":"01", "matricula":"202428550496312", "nome":"ANA VITORIA VITALINO DA SILVA"},
+                {"numero":"02", "matricula":"202428550503890", "nome":"AUGUSTO CÉSAR DE SOUZA LOBO"},
+                {"numero":"03", "matricula":"202428550495421", "nome":"DAYANE DOS SANTOS E SILVA"},
+                {"numero":"04", "matricula":"202458192135290", "nome":"FERNANDA VICTÓRIA GOMES AGUIAR"},
+                {"numero":"05", "matricula":"202328550488836", "nome":"ISADORA CRISTINA FERNANDEZ MARINS"},
+                {"numero":"06", "matricula":"202428711298142", "nome":"JAMILLY VICTÓRIA ALVES DE FREITAS"},
+                {"numero":"07", "matricula":"202428550499257", "nome":"JOÃO PEDRO SILVA DA FONSECA"},
+                {"numero":"08", "matricula":"202458192172307", "nome":"JONATHAN CHRISTIAN DOS SANTOS CAMPOS"},
+                {"numero":"09", "matricula":"202428690540391", "nome":"JUAN BRAZ DA SILVA"},
+                {"numero":"10", "matricula":"202428550505249", "nome":"KAREN GRAZZIELEN RIBEIRO"},
+                {"numero":"11", "matricula":"202428550502576", "nome":"KAUAN DE PAULA SANTOS BRAZIL"},
+                {"numero":"12", "matricula":"202428550499761", "nome":"KAUANNI VITÓRIA ARAUJO DA SILVA"},
+                {"numero":"13", "matricula":"202428550495502", "nome":"KAWAN LUCAS PESSANHA SOARES"},
+                {"numero":"14", "matricula":"202428810895726", "nome":"NADINE FERREIRA AQUINO"},
+                {"numero":"15", "matricula":"202458192134310", "nome":"RAFAEL SOUZA DA SILVA"},
+                {"numero":"16", "matricula":"202358192058125", "nome":"RANYELLE VITÓRIA DOS SANTOS DAMAS"},
+                {"numero":"17", "matricula":"202428550503033", "nome":"RENAN SERGIO SANTANA CANDIDO"},
+                {"numero":"18", "matricula":"202428550506482", "nome":"RICARDO MIRANDA DE JESUS RODRIGUES"},
+                {"numero":"19", "matricula":"202428810898156", "nome":"VITÓRIA FLAVIA SANTANA DE FREITAS"},
+                {"numero":"20", "matricula":"202328550491977", "nome":"RENAN SOARES MARTINS"},
+                {"numero":"21","matricula":"202428550509410","nome":"KAMYLY VITORIA RODRIGUES MENEZES LIMA"},
+                {"numero":"22","matricula":"202428550498013","nome":"MARIA CRISTINA FERNANDES SANTOS BRAZIL"},
+                {"numero":"23","matricula":"202428550503701","nome":"LUCAS FREITAS SERPA"},
+                {"numero":"24","matricula":"202328550494720","nome":"HIGOR CORREA CAMPOS"},
+                {"numero":"25","matricula":"202128810834833","nome":"FABIANA VITÓRIA COSTA"}
+            ],
+            "2004": [
+                {"numero":"01", "matricula":"202428550508779", "nome":"ANNA LAURA BONDIM DOS REIS"},
+                {"numero":"02", "matricula":"202428550505672", "nome":"BEATRIZ STEPHANE CALAGO DE MENDONÇA"},
+                {"numero":"03", "matricula":"202369231193720", "nome":"CATARINA DE ASEVEDO SOARES"},
+                {"numero":"04", "matricula":"202428550505591", "nome":"CRISTIAN GABRIEL PAIVA DE OLIVEIRA"},
+                {"numero":"05", "matricula":"202428550497810", "nome":"CRISTYAN ARAUJO DE FREITAS CAMACHO"},
+                {"numero":"06", "matricula":"202428550501251", "nome":"EDUARDO GUIMARÃES DA SILVA MENDANHA"},
+                {"numero":"07", "matricula":"202428550502223", "nome":"ELLEN CRISTINA FELIPE"},
+                {"numero":"08", "matricula":"202428550500603", "nome":"ESTHER VITORIA DA SILVA RIBEIRO"},
+                {"numero":"09", "matricula":"202428550502304", "nome":"EVELYN CRISTINA FELIPE"},
+                {"numero":"10", "matricula":"202428550507373", "nome":"FERNANDO PEREIRA DE ALKIMIM"},
+                {"numero":"11", "matricula":"202428550504511", "nome":"JOÃO PEDRO OLIVEIRA DOS SANTOS"},
+                {"numero":"12", "matricula":"202328550489484", "nome":"JONATHAN MATHEUS RIBEIRO GONÇALVES"},
+                {"numero":"13", "matricula":"202428550504610", "nome":"JUAN SOUZA AMORIM DA SILVA"},
+                {"numero":"14", "matricula":"202428550509410", "nome":"KAMYLY VITORIA RODRIGUES MENEZES LIMA"},
+                {"numero":"15", "matricula":"202428550504358", "nome":"KAYQUE LEANDRO ARAUJO ANTUNES"},
+                {"numero":"16","matricula":"202428550503701","nome":"LUCAS FREITAS SERPA"},
+                {"numero":"17","matricula":"202428550498013","nome":"MARIA CRISTINA FERNANDES SANTOS BRAZIL"},
+                {"numero":"18","matricula":"202328550485225","nome":"THAYANE EVELLYN GONÇALVES PEREIRA"},
+                {"numero":"19","matricula":"202428550504943","nome":"UENDERSON DO NASCIMENTO BARBOSA"},
+                {"numero":"20","matricula":"202318670810924","nome":"PEDRO LESSA ALVES"},
+                {"numero":"21","matricula":"202328550488836","nome":"ISADORA CRISTINA FERNANDEZ MARINS"},
+                {"numero":"22","matricula":"202428711298142","nome":"JAMILLY VICTÓRIA ALVES DE FREITAS"},
+                {"numero":"23","matricula":"202458192135290","nome":"FERNANDA VICTORIA GOMES AGUIAR"},
+                {"numero":"24","matricula":"202428810895726","nome":"NADINE FERREIRA AQUINO"},
+                {"numero":"25","matricula":"202228550475290","nome":"ALINNE CRISTINE HENRIQUE MORAES"},
+                {"numero":"26","matricula":"202428550495421","nome":"DAYANE DOS SANTOS E SILVA"},
+                {"numero":"27","matricula":"202428550503033","nome":"RENAN SERGIO SANTANA CANDIDO"},
+                {"numero":"28","matricula":"202208011063269","nome":"JOÃO PEDRO PONTES DA SILVA"},
+                {"numero":"29","matricula":"202458192151067","nome":"ISAQUE SILVA ANGELO"}
+            ],
+            "2005": [
+                {"numero":"01","matricula":"202428550496584","nome":"ANA BEATRIZ STEINBAIK NERY"},
+                {"numero":"02","matricula":"202428690537844","nome":"ANA JULLIA LIMA DE SOUZA"},
+                {"numero":"03","matricula":"202009760131521","nome":"APOLO DA SILVA VIEIRA"},
+                {"numero":"04","matricula":"202428810889165","nome":"GABRIEL AZEVEDO DA SILVA CABRAL"},
+                {"numero":"05","matricula":"202358192046119","nome":"GEOVANNA MUNIZ DOS SANTOS"},
+                {"numero":"06","matricula":"202358192098010","nome":"JOAO PEDRO CHEREM DE CARVALHO"},
+                {"numero":"07","matricula":"202428550496071","nome":"JUAN CARLOS CUNHA BRANCO"},
+                {"numero":"08","matricula":"202358192066063","nome":"JUAN DE OLIVEIRA CASTRO"},
+                {"numero":"09","matricula":"202428550509236","nome":"JULIA VITÓRIA LOURENÇO DA CONCEIÇÃO"},
+                {"numero":"10","matricula":"202428550497203","nome":"JULLY VITÓRIA DA SILVA GOMES"},
+                {"numero":"11","matricula":"202428550508507","nome":"KAUANY VITÓRIA SOUZA SILVA LIMA"},
+                {"numero":"12","matricula":"202311521080358","nome":"KELLY SANTANA DA SILVA FLÔR"},
+                {"numero":"13","matricula":"202428550499176","nome":"KEROLIN TEIXEIRA GUIMARÃES"},
+                {"numero":"14","matricula":"202428550497475","nome":"LORENA MARIA CORRÊA DA SILVA"},
+                {"numero":"15","matricula":"202428550502819","nome":"LUCAS HENRIQUE RIBEIRO TEIXEIRA"},
+                {"numero":"16","matricula":"202428550505834","nome":"MARCUS GABRIEL KOPPE DA MOTTA"},
+                {"numero":"17","matricula":"202428700962119","nome":"MARIA EDUARDA DA SILVA PIRES"},
+                {"numero":"18","matricula":"202428550495936","nome":"MARIA EDUARDA MOURA ROSA"},
+                {"numero":"19","matricula":"202328810872381","nome":"MARLON TEIXEIRA DA SILVA"},
+                {"numero":"20","matricula":"202328550485063","nome":"MATHEUS SILVA DE SOUZA"},
+                {"numero":"21","matricula":"202428810887626","nome":"MIRELLE FABIELE GOMES DE SOUZA"},
+                {"numero":"22","matricula":"202428810894835","nome":"PEDRO HENRIQUE DA SILVA OLIVEIRA"},
+                {"numero":"23","matricula":"202428550506210","nome":"REBECA VITÓRIA MELLO VASCO"},
+                {"numero":"24","matricula":"202328550484687","nome":"RENAN DOS SANTOS AGUIAR"},
+                {"numero":"25","matricula":"202428550496908","nome":"RYAN PEREIRA DOS SANTOS"},
+                {"numero":"26","matricula":"202328810876296","nome":"STEFANNY SOUZA DE LIMA SINGH"},
+                {"numero":"27","matricula":"202428550506725","nome":"THAIZA VITÓRIA DE OLIVEIRA NETO"},
+                {"numero":"28","matricula":"202358192046210","nome":"THALIA PEREIRA DA SILVA"},
+                {"numero":"29","matricula":"202428550498110","nome":"THIAGO HENRIQUE PEREIRA MUNIZ DA SILVA"},
+                {"numero":"30","matricula":"202328550487610","nome":"YASMIN REGINA FERREIRA DE ARAÚJO EUGÊNIO"},
+                {"numero":"31","matricula":"202418670839201","nome":"YURI DE SOUZA RAMOS"},
+                {"numero":"32","matricula":"202258192017554","nome":"LINDSAY ARAUJO DE JESUS"},
+                {"numero":"33","matricula":"202428550505168","nome":"ABRAAO BRAZ DE SANTANA"},
+                {"numero":"34","matricula":"202128550453320","nome":"ANDREI GONÇALVES SOUZA"},
+                {"numero":"35","matricula":"202128810835643","nome":"MÁRCIO ANTUNES DOS SANTOS JUNIOR"},
+                {"numero":"36","matricula":"202458192151067","nome":"ISAQUE SILVA ANGELO"},
+                {"numero":"37","matricula":"202458192148945","nome":"NATHALY CRISTINE DE OLIVEIRA GONÇALVES"},
+                {"numero":"38","matricula":"202317690578638","nome":"ISABELLY LUCAS DA SILVA MOURA"},
+                {"numero":"39","matricula":"202328550485225","nome":"THAYANE EVELLYN GONÇALVES PEREIRA"},
+                {"numero":"40","matricula":"202328810878410","nome":"RONALD GABRIEL LIMA DA SILVA"},
+                {"numero":"41","matricula":"202358192099077","nome":"LUIS OTÁVIO PESSANHA ANTÃO"},
+                {"numero":"42","matricula":"202208011063269","nome":"JOÃO PEDRO PONTES DA SILVA"},
+                {"numero":"43","matricula":"202228550476262","nome":"MARIA CLAUDIA ROSA SIQUEIRA"},
+                {"numero":"44","matricula":"202428810893510","nome":"JOÃO LUCAS MORAES SANT'ANA"},
+                {"numero":"45","matricula":"202328810884639","nome":"KAMILY LUIZA DE OLIVEIRA ALVES"},
+                {"numero":"46","matricula":"202428810897265","nome":"ISAAC ANGELO MAXIMIANO SANTOS"},
+                {"numero":"47","matricula":"202458192161887","nome":"RAPHAELLA ALMEIDA DA SILVA COSTA"}
+            ],
+            "2006": [
+                {"numero":"01","matricula":"202428550496584","nome":"ANA BEATRIZ STEINBAIK NERY"},
+                {"numero":"02","matricula":"202158191895454","nome":"FERNANDA DA SILVA NUNES"},
+                {"numero":"03","matricula":"202428550496071","nome":"JUAN CARLOS CUNHA BRANCO"},
+                {"numero":"04","matricula":"202428550499176","nome":"KEROLIN TEIXEIRA GUIMARÃES"},
+                {"numero":"05","matricula":"202428550502819","nome":"LUCAS HENRIQUE RIBEIRO TEIXEIRA"},
+                {"numero":"06","matricula":"202428550495936","nome":"MARIA EDUARDA MOURA ROSA"},
+                {"numero":"07","matricula":"202428810887626","nome":"MIRELLE FABIELE GOMES DE SOUZA"},
+                {"numero":"08","matricula":"202428810894835","nome":"PEDRO HENRIQUE DA SILVA OLIVEIRA"},
+                {"numero":"09","matricula":"202428550496908","nome":"RYAN PEREIRA DOS SANTOS"},
+                {"numero":"10","matricula":"202358192046210","nome":"THALIA PEREIRA DA SILVA"},
+                {"numero":"11","matricula":"202428550498110","nome":"THIAGO HENRIQUE PEREIRA MUNIZ DA SILVA"},
+                {"numero":"12","matricula":"202428550505168","nome":"ABRAAO BRAZ DE SANTANA"}
+            ],
+            "2007": [
+                {"numero":"01","matricula":"202458192125732","nome":"CRYSTIANO ARAUJO GONÇALVES"},
+                {"numero":"02","matricula":"202028550432191","nome":"DANYELE PORTO DE FRANÇA"},
+                {"numero":"03","matricula":"202328550493406","nome":"JOÃO LUCAS LATTO DAS DORES"},
+                {"numero":"04","matricula":"202358192099077","nome":"LUIS OTÁVIO PESSANHA ANTÃO"},
+                {"numero":"05","matricula":"202128730731310","nome":"MAILTON FELIPE PEREIRA GOMES"},
+                {"numero":"06","matricula":"202328810877772","nome":"RAYANE JESUS SOARES NOGUEIRA"},
+                {"numero":"07","matricula":"202158191917792","nome":"RENATO COUTO DOS SANTOS"},
+                {"numero":"08","matricula":"202428550509317","nome":"RUAN FELIPE DA SILVA ALVES"},
+                {"numero":"09","matricula":"202328690522255","nome":"THUANE DA SILVA FRAZAO DO ESPIRITO SANTO"},
+                {"numero":"10","matricula":"202428550508010","nome":"WILIAN GUEDES AVILA DA SILVA"},
+                {"numero":"11","matricula":"202328810885449","nome":"YASMIN DA SILVA AZEVEDO"},
+                {"numero":"12","matricula":"202458192145849","nome":"STHEFANY DUARTE MARCELINO"},
+                {"numero":"13","matricula":"202128550459442","nome":"IZAIAS DOS SANTOS DE CARVALHO"},
+                {"numero":"14","matricula":"202428550509236","nome":"JULIA VITORIA LOURENÇO DA CONCEIÇÃO"},
+                {"numero":"15","matricula":"202358192056858","nome":"MATHEUS DA SILVA BRAGA"},
+                {"numero":"16","matricula":"202358192066063","nome":"JUAN DE OLIVEIRA CASTRO"},
+                {"numero":"17","matricula":"202328810876296","nome":"STEFANNY SOUZA DE LIMA SINGH"},
+                {"numero":"18","matricula":"202128550445910","nome":"BIANCA CHRISTINE DO NASCIMENTO DE SOUZA CARVALHO"},
+                {"numero":"19","matricula":"202428690541523","nome":"KAWANNY VITÓRIA BRANDÃO RIBEIRO"},
+                {"numero":"20","matricula":"202118741274725","nome":"MARY HELLEN DA SILVA LOPES"},
+                {"numero":"21","matricula":"202228550475967","nome":"ANGELO GABRIEL DA SILVA MENEZES"},
+                {"numero":"22","matricula":"202328550482714","nome":"JOÃO VITOR BARBOSA ARAUJO"},
+                {"numero":"23","matricula":"202428550497122","nome":"THAYNÃ RODRIGUES DE LIMA MONTEIRO"},
+                {"numero":"24","matricula":"202528550521259","nome":"MARIA EDUARDA DE SOUZA PONCIANO DOS SANTOS"},
+                {"numero":"25","matricula":"202458192137153","nome":"LARISSA DOS SANTOS BONASSO"},
+                {"numero":"26","matricula":"202328550491977","nome":"RENAN SOARES MARTINS"}
+            ],
+            "3001": [
+                {"numero":"01","matricula":"202328550480932","nome":"ADRIELLY DA SILVA LEMOS"},
+                {"numero":"02","matricula":"202328550480428","nome":"ALAIRA DA SILVA SANTOS"},
+                {"numero":"03","matricula":"202328550481580","nome":"ANA JULIA CONCEIÇÃO MARINHO"},
+                {"numero":"04","matricula":"202328810874676","nome":"ANA KAROLYNA CANEJO FERREIRA"},
+                {"numero":"05","matricula":"202328550480347","nome":"BRAYANE VICENTE FERNANDES"},
+                {"numero":"06","matricula":"202328550481076","nome":"CAMILLY DA SILVA LEMOS"},
+                {"numero":"07","matricula":"202328810868862","nome":"CHRISTIAN DE MATTOS NASCIMENTO"},
+                {"numero":"08","matricula":"202328550481319","nome":"DANIELA JULIO DE SOUSA"},
+                {"numero":"09","matricula":"202258192029641","nome":"DANNIEL SANTOS FERNANDES"},
+                {"numero":"10","matricula":"202358192042717","nome":"ENZO JESUINO DA FONSECA SILVA"},
+                {"numero":"11","matricula":"202328550491462","nome":"GABRIEL EPIFANIO DE OLIVEIRA"},
+                {"numero":"12","matricula":"202328810869834","nome":"GABRIELLE ALMEIDA DE MENEZES"},
+                {"numero":"13","matricula":"202328771039333","nome":"GIOVANNA ROMÃO ROCHA"},
+                {"numero":"14","matricula":"202328550482129","nome":"ISAQUE SANTOS DO REGO"},
+                {"numero":"15","matricula":"202318620937424","nome":"JOANA CARLA SANTOS SOUZA"},
+                {"numero":"16","matricula":"202328550482201","nome":"JOÃO VICTOR MENDONÇA DE SOUZA"},
+                {"numero":"17","matricula":"202328550482390","nome":"JOÃO VITOR DE JESUS COIMBRA"},
+                {"numero":"18","matricula":"202328550482552","nome":"JOÃO VITOR RODRIGUES"},
+                {"numero":"19","matricula":"202528550515011","nome":"JUAN FERREIRA FIORANI"},
+                {"numero":"20","matricula":"201914660425221","nome":"KAUAN LEONARDO DE OLIVEIRA DAMASCENO"},
+                {"numero":"21","matricula":"202328550480266","nome":"KEVIN CHRISTIANO ALVES NASCIMENTO"},
+                {"numero":"22","matricula":"202328550487864","nome":"LUCAS GABRIEL SOARES LIMA ALVES"},
+                {"numero":"23","matricula":"202328550481157","nome":"MARCELLY DA SILVA LEMOS"},
+                {"numero":"24","matricula":"202328550486541","nome":"PATRICK CARDOSO DA SILVA"},
+                {"numero":"25","matricula":"202328550483281","nome":"SABRINA TURQUES ALVES DE MENDONÇA"},
+                {"numero":"26","matricula":"202228810858909","nome":"THAUANNY CAMARGO SERRÃO"},
+                {"numero":"27","matricula":"202328550487279","nome":"THAYNA CRISTINA RODRIGUES DA SILVA"},
+                {"numero":"28","matricula":"202328550481823","nome":"THIAGO SOLEDADE DA SILVA"},
+                {"numero":"29","matricula":"202258191983201","nome":"KAYKE DE ASSIS CARVALHO MAFORTE"},
+                {"numero":"30","matricula":"202317980876610","nome":"MICHEL DO NASCIMENTO BITTAR"},
+                {"numero":"31","matricula":"202358192059601","nome":"MARIA VITÓRIA TORRES ALVES"},
+                {"numero":"32","matricula":"202328550489212","nome":"ANA CLARA DA SILVA XAVIER"},
+                {"numero":"33","matricula":"202228550473085","nome":"ANA PAULA DA SILVA GUEDES"}
+            ],
+            "3002": [
+                {"numero":"01", "matricula":"202358192048081", "nome":"ADRIELLY DE OLIVEIRA DOS SANTOS"},
+                {"numero":"02", "matricula":"202328771029885", "nome":"ANA BEATRIZ OLIVEIRA NASCIMENTO"},
+                {"numero":"03", "matricula":"202128550448084", "nome":"BRUNA ROCHA OLIVEIRA"},
+                {"numero":"04", "matricula":"202328690510400", "nome":"CHRISTIAN GRIPP MARTINS"},
+                {"numero":"05", "matricula":"201805080283572", "nome":"CHRISTIAN LUIZ DOS SANTOS"},
+                {"numero":"06", "matricula":"202328550485306", "nome":"DANIEL VITOR DA SILVA COELHO"},
+                {"numero":"07", "matricula":"202328550483110", "nome":"EMANUELLA MARIA DE OLIVEIRA NASCIMENTO"},
+                {"numero":"08", "matricula":"202328810869249", "nome":"EMILLY VITÓRIA DA SILVA REIS"},
+                {"numero":"09", "matricula":"202328550490814", "nome":"GABRIEL FRANCISCO SILVA"},
+                {"numero":"10", "matricula":"202328550483362", "nome":"JAIANE RAQUEL SOUZA DA SILVA"},
+                {"numero":"11", "matricula":"202328810884810", "nome":"JOÃO PEDRO INACIO DA SILVA COSTA"},
+                {"numero":"12", "matricula":"202328810874838", "nome":"JORGE MARTINS FERREIRA DE ARAUJO"},
+                {"numero":"13", "matricula":"202328550482810", "nome":"KAREN VICTÓRIA VIEIRA VALADÃO DE OLIVEIRA MACIEL"},
+                {"numero":"14", "matricula":"202328550484091", "nome":"KAYKE VICENTE FIGUEIREDO"},
+                {"numero":"15", "matricula":"202328550483958", "nome":"KAYLANE NUNES NETTO"},
+                {"numero":"16", "matricula":"202328550484334", "nome":"LAÍS CLARA OLIVEIRA ASSIS"},
+                {"numero":"17", "matricula":"202328550484415", "nome":"LUANA BEATRIZ DE ARAUJO SOARES"},
+                {"numero":"18", "matricula":"202218670767763", "nome":"MARIA EDUARDA DOS SANTOS JESUS"},
+                {"numero":"19", "matricula":"202328550486035", "nome":"MARLON SILVA NASCIMENTO"},
+                {"numero":"20", "matricula":"202328550485144", "nome":"MATHEUS CONRADO GONÇALVES"},
+                {"numero":"21", "matricula":"202328550485497", "nome":"MATHEUS DE SOUZA ROCHA"},
+                {"numero":"22", "matricula":"202328550485731", "nome":"MICHELL COELHO"},
+                {"numero":"23", "matricula":"202328550485910", "nome":"MIGUEL MESQUITA LEITE"},
+                {"numero":"24", "matricula":"202258191994327", "nome":"RAFAELLY CHRISTINNY OLIVEIRA DE SOUZA FERREIRA"},
+                {"numero":"25", "matricula":"202328550486116", "nome":"RUAN SILVA NASCIMENTO"},
+                {"numero":"26", "matricula":"202218760492712", "nome":"WILLIAN DE LIMA REIS"},
+                {"numero":"27","matricula":"202128550459523","nome":"YASMIM PEREIRA COSTA"},
+                {"numero":"28","matricula":"202328550483877","nome":"LIDIANNE VITÓRIA DE FARIAS GUILHERME"},
+                {"numero":"29","matricula":"202058191835821","nome":"RAQUEL DO SACRAMENTO RIBEIRO"},
+                {"numero":"30","matricula":"202328550484510","nome":"MARIA GABRIELLY FERNANDES SANTOS BRAZIL"},
+                {"numero":"31","matricula":"202219531440321","nome":"VITORIA RODRIGUES RIBEIRO FRANCISCO"}
+            ],
+            "3003": [
+                {"numero":"01", "matricula":"202328550489212", "nome":"ANA CLARA DA SILVA XAVIER"},
+                {"numero":"02", "matricula":"202328550489131", "nome":"ANA CLARA FERREIRA DE OLIVEIRA"},
+                {"numero":"03", "matricula":"202328550480770", "nome":"ANA KAROLYNA SANTANA BATISTA"},
+                {"numero":"04", "matricula":"202318670795437", "nome":"ANA VITÓRIA VIEIRA DA SILVA"},
+                {"numero":"05", "matricula":"202358192040420", "nome":"ANDREY TARDIM DOS SANTOS"},
+                {"numero":"06", "matricula":"202328550492272", "nome":"ANNA JÚLYA DOS SANTOS ROMANO"},
+                {"numero":"07", "matricula":"202328550488089", "nome":"BRUNA VICTORIA NEVES DA SILVA"},
+                {"numero":"08", "matricula":"202358192081453", "nome":"JOÃO DANIEL OLIVEIRA QUITERIA"},
+                {"numero":"09", "matricula":"202328550487351", "nome":"KAUÊ DOS SANTOS SOBRAL"},
+                {"numero":"10", "matricula":"202328550484172", "nome":"KETHLYN VITÓRIA SILVA OLIVEIRA"},
+                {"numero":"11", "matricula":"202328550483877", "nome":"LIDIANNE VITÓRIA DE FARIAS GUILHERME"},
+                {"numero":"12", "matricula":"202219531438939", "nome":"LUIS GUSTAVO SANTOS TARANTO"},
+                {"numero":"13", "matricula":"202328550489310", "nome":"MARIA EDUARDA ELIZIO"},
+                {"numero":"14", "matricula":"202317980876610", "nome":"MICHEL DO NASCIMENTO BITTAR"},
+                {"numero":"15", "matricula":"202358192057821", "nome":"MONALISA OLIVEIRA ROSA"},
+                {"numero":"16", "matricula":"202328550485659", "nome":"RAÍSSA VITÓRIA SILVA ADÃO"},
+                {"numero":"17", "matricula":"202328550486892", "nome":"RAYZA VITÓRIA DOS SANTOS TAVEIRA"},
+                {"numero":"18", "matricula":"202328550491705", "nome":"REBECA FERREIRA ANANIAS"},
+                {"numero":"19", "matricula":"202528550529314", "nome":"RHUAN OLIVEIRA DE SOUZA"},
+                {"numero":"20", "matricula":"202328550482633", "nome":"WALESCA CRISTINA PEREIRA DE OLIVEIRA"},
+                {"numero":"21", "matricula":"202328550489999", "nome":"YASMIM FERREIRA DA CRUZ BARRETO"},
+                {"numero":"22", "matricula":"202328550487511", "nome":"YASMIN LARISSA COSTA FABIANO"},
+                {"numero":"23","matricula":"202328550488917","nome":"YURI DOS SANTOS SILVA"}
+            ],
+            "3004": [
+                {"numero":"01", "matricula":"202228550470302", "nome":"JACO SILVA DE AZEVEDO"},
+                {"numero":"02", "matricula":"202328550482048", "nome":"MARCO VINÍCIUS OLIVEIRA DA SILVA"},
+                {"numero":"03", "matricula":"202328550484510", "nome":"MARIA GABRIELLY FERNANDES SANTOS BRAZIL"},
+                {"numero":"04", "matricula":"202328550483796", "nome":"RYAN NASCIMENTO DA MATA"},
+                {"numero":"05", "matricula":"202328550491111", "nome":"MANUELLA DE CASTRO DE ALMEIDA"},
+                {"numero":"06", "matricula":"202328550484510", "nome":"MARIA GABRIELLY FERNANDES SANTOS BRAZIL"},
+                {"numero":"07", "matricula":"202328550482633", "nome":"WALESCA CRISTINA PEREIRA DE OLIVEIRA"}
+            ],
+            "3005": [
+                {"numero":"01", "matricula":"202328550485810", "nome":"ANA LUIZA DOS SANTOS MACHADO"},
+                {"numero":"02", "matricula":"202328550490301", "nome":"CARLOS EDUARDO SANDRE CORTES"},
+                {"numero":"03", "matricula":"202328550492000", "nome":"EVELYN SILVA RODRIGUES"},
+                {"numero":"04", "matricula":"202328810879554", "nome":"HEVELLYN CRISTINA GOES DA SILVA"},
+                {"numero":"05", "matricula":"202328810870510", "nome":"ISABELLA PEREIRA DA CUNHA"},
+                {"numero":"06", "matricula":"202328810871146", "nome":"KAMYLLE VITÓRIA DA SILVA MONTEIRO"},
+                {"numero":"07", "matricula":"202328550490067", "nome":"LUCIANO DA SILVA OLIVEIRA"},
+                {"numero":"08", "matricula":"202328550491111", "nome":"MANUELLA DE CASTRO DE ALMEIDA"},
+                {"numero":"09", "matricula":"202228550468839","nome":"MIGUEL DA ROCHA ESTEVES HORA"},
+                {"numero":"10","matricula":"202328550491462","nome":"GABRIEL EPIFANIO DE OLIVEIRA"}
+            ],
+            "3006": [
+                {"numero":"01", "matricula":"202358192088210", "nome":"ALEXANDRA NASCIMENTO DOS SANTOS GOMES"},
+                {"numero":"02", "matricula":"202358192039929", "nome":"ANA BEATRIZ DA SILVA MANTOVANE GOMES"},
+                {"numero":"03", "matricula":"202228550473085", "nome":"ANA PAULA DA SILVA GUEDES"},
+                {"numero":"04", "matricula":"202328550493759", "nome":"ANE CAROLINE MAXIMIANO DOS SANTOS"},
+                {"numero":"05", "matricula":"202228550470061", "nome":"CAIQUE DE OLIVEIRA BATISTA"},
+                {"numero":"06", "matricula":"202358192049134", "nome":"CLAUDIA VITÓRIA OLIVEIRA DA SILVA"},
+                {"numero":"07", "matricula":"202169581453672", "nome":"DHAYLANE VICTORIA FARIAS DE OLIVEIRA"},
+                {"numero":"08", "matricula":"202128550443368", "nome":"ERIK RIBEIRO DA SILVA"},
+                {"numero":"09", "matricula":"202128550446545", "nome":"GABRIEL CASEMIRO ALVES DA SILVA"},
+                {"numero":"10", "matricula":"202158191925973", "nome":"GABRIELLY DA SILVA MOURA MATEUS"},
+                {"numero":"11","matricula":"202228550466210","nome":"HANNA CAROLINA MELLO VASCO"},
+                {"numero":"12","matricula":"202218001120534","nome":"HELOISA DE OLIVEIRA RIBEIRO"},
+                {"numero":"13","matricula":"202258192024925","nome":"ISABELY DE ASSIS DO COUTO"},
+                {"numero":"14","matricula":"202228550470221","nome":"JOAO GABRIEL RODRIGUES FERREIRA"},
+                {"numero":"15","matricula":"202328550486620","nome":"JÚLIA VITÓRIA PEREIRA DE FARIAS"},
+                {"numero":"16","matricula":"202128810815960","nome":"KAIO FERREIRA NUNES DA CONCEIÇÃO"},
+                {"numero":"17","matricula":"202328550491543","nome":"KARLA REGINA LOPES SANT'ANNA MATOSINHO"},
+                {"numero":"18","matricula":"202328550486973","nome":"KETLLEN LORRANY SOUZA DO NASCIMENTO"},
+                {"numero":"19","matricula":"202328810874595","nome":"KRISLLAINE VICTÓRIA SOUZA ROCHA"},
+                {"numero":"20","matricula":"202328550490733","nome":"LUARA LIMA BARRETO"},
+                {"numero":"21","matricula":"202314041671624","nome":"LUCAS BRENO DE SOUZA OLIVEIRA RITA"},
+                {"numero":"22","matricula":"202328550491039","nome":"LUIS EDUARDO DE LEMOS GOMES"},
+                {"numero":"23","matricula":"202328550487007","nome":"RAQUEL VITÓRIA DA SILVA CUSTODIO E SILVA"},
+                {"numero":"24","matricula":"202328550490652","nome":"RYAN MIGUEL FEITOSA"},
+                {"numero":"25","matricula":"202458192181993","nome":"RYANNA JULLIA DE SOUZA ARAÚJO"},
+                {"numero":"26","matricula":"202328550483443","nome":"SAMUELL FRANCISCO DOS SANTOS"},
+                {"numero":"27","matricula":"202219531440321","nome":"VITÓRIA RODRIGUES RIBEIRO FRANCISCO"},
+                {"numero":"28","matricula":"202328550486701","nome":"WALLACE DA ROCHA PEQUENO"},
+                {"numero":"29","matricula":"202328810870093","nome":"VITÓRIA DE FRANÇA CORDEIRO DE SOUSA"},
+                {"numero":"30","matricula":"202028810786018","nome":"LÍVIA DA SILVA GOMES"},
+                {"numero":"31","matricula":"202128810854788","nome":"MICHEL LUCAS ASSIS DA SILVA"},
+                {"numero":"32","matricula":"202028550429997","nome":"JORGE RUAN DA SILVA COSTA"},
+                {"numero":"33","matricula":"202158191910941","nome":"JOAO GABRIEL DA SILVA MORAES"},
+                {"numero":"34","matricula":"202228810858909","nome":"THAUANNY CAMARGO SERRÃO"},
+                {"numero":"35","matricula":"202128550460025","nome":"KAIKE DE AZEVEDO"},
+                {"numero":"36","matricula":"202328550491705","nome":"REBECA FERREIRA ANANIAS"},
+                {"numero":"37","matricula":"202528550533699","nome":"GUILHERME MATIAS SOARES"}
+            ],
+            "3007": [
+                {"numero":"01","matricula":"202128550462664","nome":"ALANA ALVES DA CRUZ"},
+                {"numero":"02","matricula":"202358192039414","nome":"ALANA ALVES MARTINS NUNES"},
+                {"numero":"03","matricula":"202328550480509","nome":"ANA BEATRIZ TEIXEIRA SILVA"},
+                {"numero":"04","matricula":"202218741318419","nome":"BEATRIZ GONZAGA DO NASCIMENTO"},
+                {"numero":"05","matricula":"202267930304189","nome":"DIEGO TOMÉ CORREA"},
+                {"numero":"06","matricula":"202358192099311","nome":"ESMAEL VITORIO NEVES DE OLIVEIRA"},
+                {"numero":"07","matricula":"201928700729402","nome":"GABRIEL DE JESUS RIBEIRO FRANKLIN DA SILVA"},
+                {"numero":"08","matricula":"202328550488593","nome":"GUILHERME RODRIGUES OLIVEIRA"},
+                {"numero":"09","matricula":"202328810883748","nome":"JÉSSICA EVELIN FERREIRA DA SILVA"},
+                {"numero":"10","matricula":"202128550454130","nome":"JOÃO PEDRO DANTAS MARTINS"},
+                {"numero":"11","matricula":"202328550492434","nome":"JULYENE SILVA DA COSTA"},
+                {"numero":"12","matricula":"202258191983201","nome":"KAYKE DE ASSIS CARVALHO MAFORTE"},
+                {"numero":"13","matricula":"202228550467001","nome":"KAYLANE LIMA DOS SANTOS"},
+                {"numero":"14","matricula":"202328550493597","nome":"KERLON SANTOS COIMBRA DE OLIVEIRA"},
+                {"numero":"15","matricula":"202158191895020","nome":"LETICIA DA SILVA MARCELINO"},
+                {"numero":"16","matricula":"202328550481238","nome":"LETÍCIA SANTOS BRAZIL DE MENEZES"},
+                {"numero":"17","matricula":"201928810777959","nome":"LORRAYNE CORREA DUARTE DA SILVA"},
+                {"numero":"18","matricula":"202358192054723","nome":"LUIZ FELIPE DE SOUZA MACIEL"},
+                {"numero":"19","matricula":"202058191871540","nome":"MARCELE BARBOSA NEVES"},
+                {"numero":"20","matricula":"202128810835481","nome":"MOISÉS GABRIEL PEREIRA FONSECA"},
+                {"numero":"21","matricula":"202328550489646","nome":"RAISSA VITORIA PEREIRA CORRÊA"},
+                {"numero":"22","matricula":"202058191835821","nome":"RAQUEL DO SACRAMENTO RIBEIRO"},
+                {"numero":"23","matricula":"202128550458632","nome":"RENAN DE ARAÚJO SANT'ANNA"},
+                {"numero":"24","matricula":"202328550482986","nome":"THAYSSA DA SILVA FALCÃO LEITE"},
+                {"numero":"25","matricula":"202118670737450","nome":"THIAGO DA SILVA BRAGA JORGE"},
+                {"numero":"26","matricula":"202328550491624","nome":"THYFANE VENTURA SIMÕES"},
+                {"numero":"27","matricula":"202128550444763","nome":"VIVIANE GOMES DE ANDRADE"},
+                {"numero":"28","matricula":"202058191888192","nome":"WENDEL CAVALCANTE SOUZA DA SILVA"},
+                {"numero":"29","matricula":"202169411801310","nome":"YURI WILLIAN TOLENTINO DE SOUZA"},
+                {"numero":"30","matricula":"202358192047001","nome":"JHENIFER ADRIELY GUEDES DA SILVA"},
+                {"numero":"31","matricula":"202328810870093","nome":"VITÓRIA DE FRANÇA CORDEIRO DE SOUSA"},
+                {"numero":"32","matricula":"202128550446464","nome":"LEANDRO ALVES CORREA"},
+                {"numero":"33","matricula":"202328550483877","nome":"LIDIANNE VITÓRIA DE FARIAS GUILHERME"},
+                {"numero":"34","matricula":"202258191983201","nome":"KAYKE DE ASSIS CARVALHO MAFORTE"},
+                {"numero":"35","matricula":"202328810868862","nome":"CHRISTIAN DE MATTOS NASCIMENTO"}
+            ]
+        };
+
+
+    let savedData = {}, currentTurma = "";
+
+    function loadGlobalData(){
+      const raw = localStorage.getItem("ataData");
+      if(raw) savedData = JSON.parse(raw);
+    }
+    function saveGlobalData(){
+      localStorage.setItem("ataData", JSON.stringify(savedData));
+    }
+    function saveCurrentTurmaData(){
+      if(!currentTurma) return;
+      const d = {
+        data:document.getElementById("data").value,
+        trimestre:document.getElementById("trimestre").value,
+        desempenhoGlobal:document.getElementById("desempenho-global").value,
+        frequenciaGlobal:document.getElementById("frequencia-global").value,
+        pontualidade:document.getElementById("pontualidade").value,
+        relacaoDiscentes:document.getElementById("relacao-discentes").value,
+        relacaoDocente:document.getElementById("relacao-docente-discente").value,
+        participacao:document.getElementById("participacao-atividades").value,
+        responsabilidade:document.getElementById("responsabilidade").value,
+        boasPraticas:document.getElementById("boas-praticas").value,
+        instrumentos:document.getElementById("instrumentos-avaliativos").value,
+        recomposicao:document.getElementById("estrategias-recomposicao").value,
+        progressao:document.getElementById("estrategias-progressao").value,
+        ponderacoes:document.getElementById("ponederacoes-alunos").value,
+        observacoes:document.getElementById("observacoes-adicionais").value,
+        feedback:document.getElementById("feedback-professores").value,
+        dificuldade:Array.from(document.getElementById("alunos-dificuldade-aprendizagem").selectedOptions).map(o=>o.value),
+        atipico:Array.from(document.getElementById("alunos-comportamento-atipico").selectedOptions).map(o=>o.value),
+        violencia:Array.from(document.getElementById("alunos-violencia-domestica").selectedOptions).map(o=>o.value),
+        frequencia:Array.from(document.getElementById("alunos-frequencia-baixa").selectedOptions).map(o=>o.value),
+        aprovados:Array.from(document.getElementById("alunos-aprovados-anterior").selectedOptions).map(o=>o.value)
+      };
+      savedData[currentTurma] = d;
+      saveGlobalData();
+    }
+    function loadTurmaData(turma){
+      const d = savedData[turma];
+      if(d){
+        document.getElementById("data").value = d.data||"";
+        document.getElementById("trimestre").value = d.trimestre||"";
+        document.getElementById("desempenho-global").value = d.desempenhoGlobal||"";
+        document.getElementById("frequencia-global").value = d.frequenciaGlobal||"";
+        document.getElementById("pontualidade").value = d.pontualidade||"";
+        document.getElementById("relacao-discentes").value = d.relacaoDiscentes||"";
+        document.getElementById("relacao-docente-discente").value = d.relacaoDocente||"";
+        document.getElementById("participacao-atividades").value = d.participacao||"";
+        document.getElementById("responsabilidade").value = d.responsabilidade||"";
+        document.getElementById("boas-praticas").value = d.boasPraticas||"";
+        document.getElementById("instrumentos-avaliativos").value = d.instrumentos||"";
+        document.getElementById("estrategias-recomposicao").value = d.recomposicao||"";
+        document.getElementById("estrategias-progressao").value = d.progressao||"";
+        document.getElementById("ponederacoes-alunos").value = d.ponderacoes||"";
+        document.getElementById("observacoes-adicionais").value = d.observacoes||"";
+        document.getElementById("feedback-professores").value = d.feedback||"";
+        const mapIds = {
+          dificuldade:"alunos-dificuldade-aprendizagem",
+          atipico:"alunos-comportamento-atipico",
+          violencia:"alunos-violencia-domestica",
+          frequencia:"alunos-frequencia-baixa",
+          aprovados:"alunos-aprovados-anterior"
+        };
+        Object.entries(mapIds).forEach(([k,id])=>{
+          Array.from(document.getElementById(id).options)
+            .forEach(opt=>opt.selected = d[k]?.includes(opt.value));
+        });
+      } else {
+        document.querySelectorAll("input,select,textarea").forEach(el=>{
+          if(el.multiple) return;
+          if(el.tagName==="SELECT") el.selectedIndex=0; else el.value="";
+        });
+        document.querySelectorAll("select[multiple]").forEach(sel=>{
+          document.getElementById(sel.id+"-print").innerHTML="";
+        });
+      }
+    }
+    function populateStudentLists(turma){
+      const fields = [
+        "alunos-dificuldade-aprendizagem",
+        "alunos-comportamento-atipico",
+        "alunos-violencia-domestica",
+        "alunos-frequencia-baixa",
+        "alunos-aprovados-anterior"
+      ];
+      fields.forEach(id=>{
+        const sel = document.getElementById(id);
+        sel.innerHTML = "";
+        const ph = document.createElement("option");
+        ph.text="-- selecione --"; ph.disabled=true; ph.selected=true;
+        sel.appendChild(ph);
+        allStudentsData[turma]?.forEach(a=>{
+          const o=document.createElement("option");
+          o.value=a.matricula; o.text=a.nome; sel.appendChild(o);
+        });
+      });
+    }
+    function prepareForPrint(){
+      document.querySelectorAll("select[multiple]").forEach(sel=>{
+        const names = Array.from(sel.selectedOptions).map(o=>o.text).join("<br>")||"Nenhum aluno selecionado.";
+        document.getElementById(sel.id+"-print").innerHTML = names;
+      });
+      if(!document.getElementById("data").value){ alert("Preencha a Data."); return; }
+      window.print();
+    }
+    function exportPDF(){
+      html2canvas(document.getElementById("container")).then(canvas=>{
+        const img=canvas.toDataURL("image/png");
+        const pdf=new jspdf.jsPDF("p","pt","a4");
+        const w=pdf.internal.pageSize.getWidth();
+        const h=canvas.height*w/canvas.width;
+        pdf.addImage(img,"PNG",0,0,w,h);
+        pdf.save("ata_conselho_classe.pdf");
+      });
+    }
+    function clearForm(){
+      if(!currentTurma) return;
+      if(confirm("Limpar dados da turma "+currentTurma+"?")){
+        delete savedData[currentTurma];
+        saveGlobalData();
+        document.getElementById("turma-select").value="";
+        document.getElementById("form-content").classList.add("hidden");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      loadGlobalData();
+      document.getElementById("form-content").classList.add("hidden");
+      document.getElementById("turma-select").addEventListener("change",e=>{
+        if(currentTurma) saveCurrentTurmaData();
+        currentTurma = e.target.value;
+        if(currentTurma){
+          populateStudentLists(currentTurma);
+          document.getElementById("form-content").classList.remove("hidden");
+          loadTurmaData(currentTurma);
+        } else {
+          document.getElementById("form-content").classList.add("hidden");
+        }
+      });
+      document.querySelectorAll("input,select,textarea").forEach(el=>{
+        el.addEventListener("input",()=>{ if(currentTurma) saveCurrentTurmaData(); });
+        el.addEventListener("change",()=>{ if(currentTurma) saveCurrentTurmaData(); });
+      });
+    });
+  </script>
+</body>
+</html>
